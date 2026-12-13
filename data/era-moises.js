@@ -243,7 +243,7 @@ export const SESSOES = [
     pergunta: 'Os mandamentos começam com o que Deus já fez ("eu te tirei do Egito"). Por que isso muda o jeito de obedecer?',
     quiz: [
       { q: 'Em que mês depois da saída do Egito o povo chegou ao Sinai?', op: ['No primeiro', 'No terceiro', 'No sétimo', 'No décimo segundo'], a: 1, ref: 'Êx 19:1' },
-      { q: 'Qual mandamento fala de pai e mãe?', op: ['Não matarás', 'Honra teu pai e tua mãe', 'Não furtarás', 'Lembra-te do sábado'], a: 1, ref: 'Êx 20:12' }] },
+      { q: 'Qual mandamento fala de pai e mãe?', op: ['Não matarás', 'Honre seu pai e sua mãe', 'Não furtarás', 'Lembra-te do sábado'], a: 1, ref: 'Êx 20:12' }] },
 
   { id: 'ex-09', livro: 'ex', caps: [21, 24], titulo: 'A aliança confirmada',
     cenario: 'Ao pé do Sinai.',

@@ -1,5 +1,5 @@
 // Banco de perguntas das cartas — era 3 (Josué, Juízes e Rute).
-// Mesma regra das eras 1 e 2: só o que já foi lido até a sessão do personagem, com referência (Bíblia Livre).
+// Mesma regra das eras 1 e 2: só o que já foi lido até a sessão do personagem, com referência (na redação da Nova Bíblia Viva, desde a v64).
 // Tamanho do banco pela raridade: comum 5, rara 6, épica 8, lendária 9.
 const Q = (q, op, a, ref) => ({ q, op, a, ref });
 
@@ -80,14 +80,14 @@ export const QUIZ_CARTAS = {
   // ── Juízes 6–8 ──
   gideao: [
     Q('O que Gideão estava fazendo quando o anjo apareceu?', ['Cuidando das ovelhas', 'Construindo um altar', 'Malhando trigo na prensa de uvas, escondido dos midianitas', 'Dormindo'], 2, 'Jz 6:11'),
-    Q('Como o anjo chamou Gideão?', ['"Filho de Joás"', '"Rei de Israel"', '"Menino"', '"Homem esforçado"'], 3, 'Jz 6:12'),
+    Q('Como o anjo chamou Gideão?', ['"Filho de Joás"', '"Rei de Israel"', '"Menino"', '"Homem valente"'], 3, 'Jz 6:12'),
     Q('Como Gideão descreveu a si mesmo?', ['O menor na casa do pai, de uma família pobre em Manassés', 'O mais forte de Israel', 'Um grande guerreiro', 'Um sacerdote'], 0, 'Jz 6:15'),
     Q('Que nome Gideão deu ao altar que construiu em Ofra?', ['O Senhor é minha bandeira', 'O Senhor é paz', 'Deus que me vê', 'Betel'], 1, 'Jz 6:24'),
     Q('O que Deus mandou Gideão derrubar?', ['Uma torre', 'O muro de Jericó', 'O altar de Baal que era do seu pai', 'Uma casa'], 2, 'Jz 6:25'),
     Q('Que sinal Gideão pediu a Deus com um velo de lã?', ['Que o velo pegasse fogo', 'Que o velo voasse', 'Que o velo mudasse de cor', 'Que o orvalho caísse só no velo e a terra ficasse seca'], 3, 'Jz 6:37'),
     Q('Com quantos homens Gideão venceu os midianitas?', ['Trezentos', 'Dez mil', 'Trinta e dois mil', 'Mil'], 0, 'Jz 7:7'),
     Q('O que os homens de Gideão levavam nas mãos?', ['Espadas e escudos', 'Trombetas e cântaros vazios com tochas acesas dentro', 'Arcos e flechas', 'Pedras e fundas'], 1, 'Jz 7:16'),
-    Q('O que Gideão respondeu quando quiseram fazê-lo senhor sobre Israel?', ['"Aceito com alegria"', '"Meu filho será rei"', '"O Senhor será vosso Senhor"', '"Vou pensar"'], 2, 'Jz 8:23'),
+    Q('O que Gideão respondeu quando quiseram fazê-lo senhor sobre Israel?', ['"Aceito com alegria"', '"Meu filho será rei"', '"O Senhor será o nosso Rei"', '"Vou pensar"'], 2, 'Jz 8:23'),
   ],
   // ── Juízes 9–12 ──
   'abimeleque-jz': [
@@ -117,7 +117,7 @@ export const QUIZ_CARTAS = {
     Q('Como a filha de Jefté saiu ao encontro do pai?', ['Com adufes e danças', 'Chorando', 'Com uma espada', 'Com flores'], 0, 'Jz 11:34'),
     Q('O que o texto diz sobre os filhos de Jefté?', ['Tinha sete filhos', 'Ela era a única: não tinha outro filho nem filha', 'Tinha dois filhos', 'Tinha gêmeos'], 1, 'Jz 11:34'),
     Q('O que Jefté fez ao vê-la?', ['Deu um banquete', 'Fugiu', 'Rasgou as roupas', 'Riu de alegria'], 2, 'Jz 11:35'),
-    Q('O que ela respondeu ao pai sobre o voto?', ['"Desfaça o voto"', '"Vou fugir"', '"Não aceito"', '"Faze de mim como saiu da tua boca"'], 3, 'Jz 11:36'),
+    Q('O que ela respondeu ao pai sobre o voto?', ['"Desfaça o voto"', '"Vou fugir"', '"Não aceito"', '"Faça tudo que prometeu ao Senhor"'], 3, 'Jz 11:36'),
     Q('Por quanto tempo ela pediu para ir aos montes com as companheiras?', ['Dois meses', 'Sete dias', 'Um ano', 'Quarenta dias'], 0, 'Jz 11:37'),
     Q('Que costume ficou em Israel por causa dela?', ['Uma festa de colheita', 'As moças iam lamentá-la quatro dias por ano', 'Um jejum de sete dias', 'Nenhum'], 1, 'Jz 11:40'),
   ],
@@ -125,16 +125,16 @@ export const QUIZ_CARTAS = {
   manoa: [
     Q('De qual tribo era Manoá?', ['Judá', 'Efraim', 'Dã', 'Benjamim'], 2, 'Jz 13:2'),
     Q('O que o anjo do Senhor anunciou à mulher de Manoá?', ['Que ela ficaria rica', 'Que eles deviam mudar de cidade', 'Que haveria uma guerra', 'Que ela, que era estéril, teria um filho'], 3, 'Jz 13:3'),
-    Q('O que não podia passar sobre a cabeça do menino?', ['Navalha', 'Água', 'Óleo', 'Coroa'], 0, 'Jz 13:5'),
+    Q('O que nunca poderia ser feito com o cabelo do menino?', ['Ser cortado', 'Ser lavado', 'Ser ungido com óleo', 'Ser coberto'], 0, 'Jz 13:5'),
     Q('O que Manoá pediu em oração?', ['Riquezas', 'Que o homem de Deus voltasse para ensiná-los a cuidar do menino', 'Uma casa nova', 'Que o filho fosse rei'], 1, 'Jz 13:8'),
     Q('O que aconteceu com o anjo quando a chama subiu do altar?', ['Desapareceu numa nuvem', 'Ficou com eles para comer', 'Subiu na chama do altar', 'Foi embora a pé'], 2, 'Jz 13:20'),
   ],
   sansao: [
     Q('Quem eram os pais de Sansão?', ['Jefté e a mulher', 'Gideão e a mulher', 'Eúde e a mulher', 'Manoá e a mulher'], 3, 'Jz 13:2,24'),
-    Q('Desde quando Sansão seria nazireu a Deus?', ['Desde o ventre da mãe', 'Desde os doze anos', 'Desde o casamento', 'Desde a primeira batalha'], 0, 'Jz 13:5,7'),
+    Q('Desde quando Sansão seria nazireu a Deus?', ['Desde o nascimento', 'Desde os doze anos', 'Desde o casamento', 'Desde a primeira batalha'], 0, 'Jz 13:5,7'),
     Q('O que Sansão fez com o leão jovem que veio bramando contra ele?', ['Fugiu', 'Despedaçou-o sem ter nada na mão', 'Amansou-o', 'Matou-o com uma espada'], 1, 'Jz 14:5-6'),
     Q('Com o que Sansão feriu mil homens?', ['Com uma espada', 'Com uma lança', 'Com uma queixada de asno', 'Com pedras'], 2, 'Jz 15:15'),
-    Q('Que segredo Sansão contou a Dalila?', ['Que bebia vinho', 'Que tinha um tesouro', 'Que conhecia os filisteus', 'Que navalha nunca tinha passado na sua cabeça'], 3, 'Jz 16:17'),
+    Q('Que segredo Sansão contou a Dalila?', ['Que bebia vinho', 'Que tinha um tesouro', 'Que conhecia os filisteus', 'Que o cabelo dele nunca tinha sido cortado'], 3, 'Jz 16:17'),
     Q('O que os filisteus fizeram com Sansão depois de prendê-lo?', ['Tiraram-lhe os olhos e o levaram a Gaza para moer no cárcere', 'Fizeram dele rei', 'Mandaram-no para o Egito', 'Soltaram-no'], 0, 'Jz 16:21'),
     Q('No fim, o que Sansão fez com as duas colunas da casa?', ['Abraçou-as e chorou', 'Apoiou-se nelas com força, e a casa caiu', 'Pintou-as', 'Fugiu por entre elas'], 1, 'Jz 16:29-30'),
     Q('Por quantos anos Sansão julgou Israel?', ['Quarenta', 'Seis', 'Vinte', 'Oitenta'], 2, 'Jz 15:20; 16:31'),
@@ -144,12 +144,12 @@ export const QUIZ_CARTAS = {
     Q('Quem ofereceu prata a Dalila?', ['Os príncipes dos filisteus', 'Os pais de Sansão', 'O rei de Moabe', 'Os israelitas'], 0, 'Jz 16:5'),
     Q('O que eles queriam que Dalila descobrisse?', ['Onde Sansão morava', 'Em que consistia a grande força de Sansão', 'Quem eram os amigos de Sansão', 'Onde estava o ouro de Sansão'], 1, 'Jz 16:5'),
     Q('Quantas vezes Sansão enganou Dalila antes de contar a verdade?', ['Uma', 'Duas', 'Três', 'Sete'], 2, 'Jz 16:15'),
-    Q('Quantas tranças da cabeça de Sansão foram rapadas?', ['Duas', 'Doze', 'Três', 'Sete'], 3, 'Jz 16:19'),
+    Q('O que Dalila mandou fazer enquanto Sansão dormia nos joelhos dela?', ['Cobrir o rosto dele', 'Tirar as sandálias dele', 'Chamar os pais dele', 'Cortar o cabelo dele'], 3, 'Jz 16:19'),
   ],
   // ── Juízes 17–21 ──
   mica: [
     Q('De que região era Mica?', ['Do monte de Efraim', 'De Belém', 'De Jericó', 'De Dã'], 0, 'Jz 17:1'),
-    Q('O que Mica confessou à mãe?', ['Que ia embora', 'Que tinha tomado os mil e cem siclos de prata que lhe foram furtados', 'Que tinha visto um anjo', 'Que ia se casar'], 1, 'Jz 17:2'),
+    Q('O que Mica confessou à mãe?', ['Que ia embora', 'Que os treze quilos de prata roubados dela estavam com ele', 'Que tinha visto um anjo', 'Que ia se casar'], 1, 'Jz 17:2'),
     Q('O que foi feito com parte da prata?', ['Foi dada aos pobres', 'Foi enterrada', 'Foi feita uma imagem de escultura e de fundição', 'Foi levada ao tabernáculo'], 2, 'Jz 17:3-4'),
     Q('Quem Mica contratou como sacerdote?', ['Um filisteu', 'O próprio pai', 'Um anjo', 'Um jovem levita de Belém de Judá'], 3, 'Jz 17:7-12'),
     Q('Quem levou a imagem e o sacerdote da casa de Mica?', ['Os filhos de Dã', 'Os filisteus', 'Os moabitas', 'Os midianitas'], 0, 'Jz 18:16-20'),
@@ -161,14 +161,14 @@ export const QUIZ_CARTAS = {
     Q('Quem era o marido de Noemi?', ['Boaz', 'Malom', 'Quiliom', 'Elimeleque'], 3, 'Rt 1:2'),
     Q('Como se chamavam os filhos de Noemi?', ['Malom e Quiliom', 'Perez e Zerá', 'Obede e Jessé', 'Caim e Abel'], 0, 'Rt 1:2'),
     Q('Que nome Noemi pediu para ser chamada ao voltar a Belém?', ['Rute', 'Mara', 'Ana', 'Sara'], 1, 'Rt 1:20'),
-    Q('O que Noemi disse sobre como tinha saído e voltado?', ['"Saí pobre e voltei rica"', '"Nunca deveria ter ido"', '"Eu me fui cheia, mas vazia me fez voltar o Senhor"', '"Voltei porque quis"'], 2, 'Rt 1:21'),
-    Q('Como Noemi chamou Boaz quando Rute contou onde tinha trabalhado?', ['Um estrangeiro', 'O rei de Belém', 'Um homem perigoso', 'Nosso parente, um dos nossos remidores'], 3, 'Rt 2:20'),
+    Q('O que Noemi disse sobre como tinha saído e voltado?', ['"Saí pobre e voltei rica"', '"Nunca deveria ter ido"', '"Parti de mãos cheias, mas o Senhor me trouxe de volta de mãos vazias"', '"Voltei porque quis"'], 2, 'Rt 1:21'),
+    Q('Como Noemi chamou Boaz quando Rute contou onde tinha trabalhado?', ['Um estrangeiro', 'O rei de Belém', 'Um homem perigoso', 'Um dos nossos parentes mais chegados, um dos nossos resgatadores'], 3, 'Rt 2:20'),
     Q('O que Noemi fez com o filho de Rute e Boaz?', ['Pôs no colo e foi a sua ama', 'Deu-lhe o nome de Elimeleque', 'Levou-o a Moabe', 'Nada'], 0, 'Rt 4:16'),
   ],
   rute: [
     Q('De que povo era Rute?', ['De Israel', 'Era moabita', 'Era egípcia', 'Era filisteia'], 1, 'Rt 1:4; 2:2'),
     Q('Quem era a cunhada que voltou para o seu povo?', ['Noemi', 'Mara', 'Orfa', 'Ana'], 2, 'Rt 1:14-15'),
-    Q('O que Rute disse a Noemi?', ['"Vou voltar para a minha mãe"', '"Vou casar em Moabe"', '"Não posso ir"', '"Teu povo será meu povo, e teu Deus meu Deus"'], 3, 'Rt 1:16'),
+    Q('O que Rute disse a Noemi?', ['"Vou voltar para a minha mãe"', '"Vou casar em Moabe"', '"Não posso ir"', '"O seu povo será o meu povo e o seu Deus será o meu Deus"'], 3, 'Rt 1:16'),
     Q('Quando Rute e Noemi chegaram a Belém?', ['No princípio da colheita das cevadas', 'No inverno', 'Na festa da Páscoa', 'No fim da colheita do trigo'], 0, 'Rt 1:22'),
     Q('O que Rute foi fazer no campo?', ['Plantar trigo', 'Colher espigas atrás dos ceifeiros', 'Cuidar de ovelhas', 'Vender pão'], 1, 'Rt 2:2-3'),
     Q('De quem era o campo onde Rute foi colher?', ['De Elimeleque', 'Do rei', 'De Boaz', 'De Orfa'], 2, 'Rt 2:3'),
@@ -178,7 +178,7 @@ export const QUIZ_CARTAS = {
   ],
   boaz: [
     Q('Como o texto descreve Boaz?', ['Um pastor pobre', 'Um soldado', 'Homem poderoso e rico, da família de Elimeleque', 'Um sacerdote'], 2, 'Rt 2:1'),
-    Q('Como Boaz cumprimentou os ceifeiros?', ['"Trabalhem mais rápido"', '"Bom dia"', '"Quem é essa moça?"', '"O Senhor seja convosco"'], 3, 'Rt 2:4'),
+    Q('Como Boaz cumprimentou os ceifeiros?', ['"Trabalhem mais rápido"', '"Bom dia"', '"Quem é essa moça?"', '"O Senhor esteja com vocês!"'], 3, 'Rt 2:4'),
     Q('O que Boaz pediu a Rute?', ['Que não fosse colher em outro campo', 'Que fosse embora', 'Que pagasse pela colheita', 'Que voltasse a Moabe'], 0, 'Rt 2:8'),
     Q('Por que Boaz tratou Rute com bondade?', ['Porque ela era rica', 'Porque soube de tudo o que ela fez pela sogra', 'Porque ela era de Belém', 'Porque Noemi pagou'], 1, 'Rt 2:11'),
     Q('O que Boaz mandou os criados fazerem para Rute?', ['Expulsá-la', 'Vigiá-la', 'Deixar cair espigas dos feixes de propósito para ela colher', 'Cobrar dela'], 2, 'Rt 2:15-16'),

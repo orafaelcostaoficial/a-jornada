@@ -1,7 +1,7 @@
 // Banco de perguntas das cartas — era 1 (Gênesis e Jó).
 // Cada carta é ganha respondendo 3 perguntas sorteadas daqui (ver "Cartas por questionário" em js/jogo.js).
 // Regra: só perguntar o que já foi lido até a sessão em que o personagem aparece, sempre com a referência
-// (texto da Bíblia Livre). Tamanho do banco pela raridade: comum 5, rara 6, épica 8, lendária 9.
+// (na redação da Nova Bíblia Viva, desde a v64). Tamanho do banco pela raridade: comum 5, rara 6, épica 8, lendária 9.
 const Q = (q, op, a, ref) => ({ q, op, a, ref });
 
 export const QUIZ_CARTAS = {
@@ -33,7 +33,7 @@ export const QUIZ_CARTAS = {
     Q('Qual era o trabalho de Caim?', ['Pastor de ovelhas', 'Lavrador da terra', 'Caçador', 'Construtor de barcos'], 1, 'Gn 4:2'),
     Q('O que Caim trouxe como oferta ao Senhor?', ['As primeiras ovelhas', 'Ouro e prata', 'Frutos da terra', 'Pão e vinho'], 2, 'Gn 4:3'),
     Q('O que Caim fez com o irmão Abel no campo?', ['Deu-lhe um presente', 'Fugiu dele', 'Ensinou-o a plantar', 'Matou-o'], 3, 'Gn 4:8'),
-    Q('Quando Deus perguntou por Abel, o que Caim respondeu?', ['"Não sei; acaso sou eu guarda do meu irmão?"', '"Ele está no campo"', '"Ele foi embora"', '"Eu o matei"'], 0, 'Gn 4:9'),
+    Q('Quando Deus perguntou por Abel, o que Caim respondeu?', ['"Não sei. Será que sou o responsável pelo meu irmão?"', '"Ele está no campo"', '"Ele foi embora"', '"Eu o matei"'], 0, 'Gn 4:9'),
     Q('O que Deus pôs em Caim para que ninguém que o encontrasse o matasse?', ['Uma coroa', 'Um sinal', 'Uma armadura', 'Um anjo ao lado dele'], 1, 'Gn 4:15'),
   ],
   abel: [
@@ -92,10 +92,10 @@ export const QUIZ_CARTAS = {
   // ── Gênesis 10–11 ──
   ninrode: [
     Q('Quem era o pai de Ninrode?', ['Noé', 'Cuxe', 'Sem', 'Terá'], 1, 'Gn 10:8'),
-    Q('Como o texto descreve Ninrode?', ['Um pastor humilde', 'Um sacerdote', 'Um vigoroso caçador diante do Senhor', 'Um construtor de barcos'], 2, 'Gn 10:9'),
+    Q('Como o texto descreve Ninrode?', ['Um pastor humilde', 'Um sacerdote', 'Um caçador valente', 'Um construtor de barcos'], 2, 'Gn 10:9'),
     Q('Qual cidade fazia parte do começo do reino de Ninrode?', ['Jerusalém', 'Ur', 'Harã', 'Babel'], 3, 'Gn 10:10'),
     Q('Em que terra ficava o reino de Ninrode?', ['Na terra de Sinear', 'Na terra de Canaã', 'No Egito', 'Na terra de Uz'], 0, 'Gn 10:10'),
-    Q('Que ditado surgiu por causa de Ninrode?', ['"Justo como Noé"', '"Assim como Ninrode, vigoroso caçador diante do Senhor"', '"Sábio como Ninrode"', '"Rico como Ninrode"'], 1, 'Gn 10:9'),
+    Q('Que ditado surgiu por causa de Ninrode?', ['"Justo como Noé"', '"Que Deus te faça um caçador valente como Ninrode"', '"Sábio como Ninrode"', '"Rico como Ninrode"'], 1, 'Gn 10:9'),
   ],
   tera: [
     Q('Quem eram os filhos de Terá?', ['Sem, Cam e Jafé', 'Caim, Abel e Sete', 'Abrão, Naor e Harã', 'Isaque e Ismael'], 2, 'Gn 11:26'),
@@ -151,7 +151,7 @@ export const QUIZ_CARTAS = {
     Q('Quem era a senhora de Agar?', ['Rebeca', 'Sarai', 'Lia', 'A mulher de Ló'], 1, 'Gn 16:1'),
     Q('Para onde Agar fugiu?', ['Para o mar', 'Para Sodoma', 'Para o deserto, junto a uma fonte de água', 'Para o Egito de navio'], 2, 'Gn 16:6-7'),
     Q('Quem encontrou Agar quando ela fugiu?', ['Abrão', 'Um pastor', 'Sarai', 'O anjo do Senhor'], 3, 'Gn 16:7'),
-    Q('Como Agar chamou o Senhor que falou com ela?', ['"Tu és o Deus da vista", o Deus que vê', '"Deus dos exércitos"', '"Deus de Abrão"', '"Deus do deserto"'], 0, 'Gn 16:13'),
+    Q('Como Agar chamou o Senhor que falou com ela?', ['"O Deus que me vê"', '"Deus dos exércitos"', '"Deus de Abrão"', '"Deus do deserto"'], 0, 'Gn 16:13'),
     Q('Que nome o anjo mandou Agar dar ao filho?', ['Isaque', 'Ismael', 'Esaú', 'Ló'], 1, 'Gn 16:11'),
   ],
   ismael: [
@@ -160,7 +160,7 @@ export const QUIZ_CARTAS = {
     Q('Quantos anos Abrão tinha quando Ismael nasceu?', ['Oitenta e seis', 'Cem', 'Setenta e cinco', 'Noventa e nove'], 0, 'Gn 16:16'),
     Q('O que Deus prometeu sobre Ismael?', ['Que seria esquecido', 'Que seria abençoado e se tornaria uma grande nação', 'Que moraria no Egito', 'Que seria sacerdote'], 1, 'Gn 17:20'),
     Q('Com quantos anos Ismael foi circuncidado?', ['Oito dias', 'Trinta anos', 'Treze anos', 'Um ano'], 2, 'Gn 17:25'),
-    Q('O que Abraão pediu a Deus por Ismael?', ['Que fosse rei', 'Que fosse embora', 'Que ficasse rico', '"Que Ismael viva diante de ti"'], 3, 'Gn 17:18'),
+    Q('O que Abraão pediu a Deus por Ismael?', ['Que fosse rei', 'Que fosse embora', 'Que ficasse rico', '"Que Ismael possa ser abençoado pelo Senhor!"'], 3, 'Gn 17:18'),
   ],
   // ── Gênesis 20–21 ──
   isaque: [
@@ -171,7 +171,7 @@ export const QUIZ_CARTAS = {
     Q('O que Abraão fez no dia em que Isaque foi desmamado?', ['Um grande banquete', 'Uma viagem', 'Uma oferta de ouro', 'Nada de especial'], 0, 'Gn 21:8'),
     Q('Quando Isaque nasceu?', ['Antes de Ismael', 'No tempo que Deus tinha dito', 'Quando Abraão tinha 75 anos', 'Antes de Abraão sair de Ur'], 1, 'Gn 21:1-2'),
     Q('Quem deu o nome de Isaque, antes de ele nascer?', ['Sara', 'Abimeleque', 'Deus', 'Agar'], 2, 'Gn 17:19'),
-    Q('O que Deus disse a Abraão sobre Isaque?', ['Que ele moraria no Egito', 'Que ele seria pastor', 'Que ele seria rei de Gerar', 'Que por Isaque seria chamada a descendência de Abraão'], 3, 'Gn 21:12'),
+    Q('O que Deus disse a Abraão sobre Isaque?', ['Que ele moraria no Egito', 'Que ele seria pastor', 'Que ele seria rei de Gerar', 'Que por meio de Isaque cumpriria as promessas feitas a Abraão'], 3, 'Gn 21:12'),
     Q('Como Abraão e Sara reagiram antes, quando ouviram que teriam esse filho?', ['Riram', 'Choraram', 'Fugiram', 'Ficaram com raiva'], 0, 'Gn 17:17; 18:12'),
   ],
   abimeleque: [
@@ -188,15 +188,15 @@ export const QUIZ_CARTAS = {
     Q('Qual sinal o servo pediu a Deus?', ['Que chovesse', 'Que um anjo aparecesse', 'Que a moça soubesse o nome dele', 'Que a moça desse água para ele e para os camelos'], 3, 'Gn 24:14'),
     Q('Quem era o irmão de Rebeca?', ['Labão', 'Ló', 'Esaú', 'Naor'], 0, 'Gn 24:29'),
     Q('Quem era o pai de Rebeca?', ['Terá', 'Betuel', 'Abraão', 'Labão'], 1, 'Gn 24:15'),
-    Q('Quando perguntaram se ela iria com o homem, o que Rebeca respondeu?', ['"Não sei"', '"Só daqui a um ano"', '"Sim, irei"', '"Meu pai decide"'], 2, 'Gn 24:58'),
+    Q('Quando perguntaram se ela iria com o homem, o que Rebeca respondeu?', ['"Não sei"', '"Só daqui a um ano"', '"Sim, eu vou com ele"', '"Meu pai decide"'], 2, 'Gn 24:58'),
     Q('O que o servo deu a Rebeca junto à fonte?', ['Uma ovelha', 'Um manto', 'Pão', 'Um pendente e braceletes de ouro'], 3, 'Gn 24:22'),
     Q('Como Isaque se sentiu com Rebeca?', ['Amou-a e foi consolado depois da morte da mãe', 'Ficou com medo', 'Mandou-a de volta', 'Não falou com ela'], 0, 'Gn 24:67'),
   ],
   labao: [
     Q('Labão era o quê de Rebeca?', ['Pai', 'Irmão', 'Tio', 'Servo'], 1, 'Gn 24:29'),
     Q('O que fez Labão correr até o servo de Abraão na fonte?', ['Os camelos', 'Um grito de socorro', 'Ver o pendente e os braceletes da irmã', 'Um sonho'], 2, 'Gn 24:30'),
-    Q('Como Labão chamou o servo para entrar?', ['"Vá embora"', '"Quem é você?"', '"Pague antes"', '"Vem, bendito do Senhor"'], 3, 'Gn 24:31'),
-    Q('O que Labão e Betuel disseram sobre o casamento de Rebeca com Isaque?', ['"Do Senhor saiu isto"', '"Precisamos pensar"', '"Não deixaremos"', '"Só se pagarem muito"'], 0, 'Gn 24:50'),
+    Q('Como Labão chamou o servo para entrar?', ['"Vá embora"', '"Quem é você?"', '"Pague antes"', '"Venha comigo, abençoado do Senhor!"'], 3, 'Gn 24:31'),
+    Q('O que Labão e Betuel disseram sobre o casamento de Rebeca com Isaque?', ['"Foi o Senhor que conduziu você até aqui"', '"Precisamos pensar"', '"Não deixaremos"', '"Só se pagarem muito"'], 0, 'Gn 24:50'),
     Q('O que Labão preparou para os camelos do servo?', ['Nada', 'Palha e forragem', 'Um poço novo', 'Uma tenda'], 1, 'Gn 24:32'),
   ],
   // ── Gênesis 25–26 ──
@@ -239,7 +239,7 @@ export const QUIZ_CARTAS = {
   // ── Gênesis 33–34 ──
   dina: [
     Q('Quem era a mãe de Diná?', ['Raquel', 'Lia', 'Rebeca', 'Bila'], 1, 'Gn 30:21; 34:1'),
-    Q('Quem era o pai de Diná?', ['Labão', 'Esaú', 'Jacó', 'Isaque'], 2, 'Gn 34:1'),
+    Q('Quem era o pai de Diná?', ['Labão', 'Esaú', 'Jacó', 'Isaque'], 2, 'Gn 34:1-3'),
     Q('O que Diná saiu para fazer?', ['Buscar água', 'Cuidar das ovelhas', 'Comprar pão', 'Ver as mulheres daquela terra'], 3, 'Gn 34:1'),
     Q('Quais irmãos de Diná atacaram a cidade de Siquém?', ['Simeão e Levi', 'Rúben e Judá', 'José e Benjamim', 'Dã e Naftali'], 0, 'Gn 34:25'),
     Q('Como Jacó reagiu ao ataque de Simeão e Levi?', ['Fez uma festa', 'Reprovou os dois, dizendo que o puseram em perigo', 'Ficou feliz', 'Deu presentes a eles'], 1, 'Gn 34:30'),
@@ -277,18 +277,18 @@ export const QUIZ_CARTAS = {
     Q('Quem era a mãe de Judá?', ['Raquel', 'Zilpa', 'Lia', 'Rebeca'], 2, 'Gn 29:35'),
     Q('O que Lia disse quando Judá nasceu?', ['"Deus me fez rir"', '"Deus tirou a minha humilhação"', '"Que menino forte"', '"Esta vez louvarei ao Senhor"'], 3, 'Gn 29:35'),
     Q('O que Judá propôs fazer com José, em vez de matá-lo?', ['Vendê-lo aos ismaelitas', 'Levá-lo ao pai', 'Deixá-lo no campo', 'Escondê-lo em casa'], 0, 'Gn 37:26-27'),
-    Q('Qual foi o argumento de Judá para não matarem José?', ['"O pai vai descobrir"', '"Que proveito há em matarmos nosso irmão?"', '"Deus vai nos castigar"', '"Ele é forte demais"'], 1, 'Gn 37:26'),
+    Q('Qual foi o argumento de Judá para não matarem José?', ['"O pai vai descobrir"', '"Que vantagem teremos em matar o nosso irmão?"', '"Deus vai nos castigar"', '"Ele é forte demais"'], 1, 'Gn 37:26'),
     Q('Como se chamava a nora de Judá?', ['Diná', 'Lia', 'Tamar', 'Sara'], 2, 'Gn 38:6'),
     Q('O que Judá prometeu a Tamar?', ['Uma casa', 'Ouro', 'Uma viagem', 'Que ela se casaria com Selá quando ele crescesse'], 3, 'Gn 38:11'),
-    Q('O que Judá deixou com Tamar como garantia?', ['Seu anel, seu manto e seu bordão', 'Sua túnica colorida', 'Um colar de ouro', 'Uma ovelha'], 0, 'Gn 38:18'),
-    Q('O que Judá reconheceu no fim da história com Tamar?', ['"Ela mentiu"', '"Ela é mais justa do que eu"', '"Eu não errei"', '"Ela deve ir embora"'], 1, 'Gn 38:26'),
+    Q('O que Judá deixou com Tamar como garantia?', ['Seu selo, o cordão e o cajado', 'Sua túnica colorida', 'Um colar de ouro', 'Uma ovelha'], 0, 'Gn 38:18'),
+    Q('O que Judá reconheceu no fim da história com Tamar?', ['"Ela mentiu"', '"Ela é mais correta do que eu"', '"Eu não errei"', '"Ela deve ir embora"'], 1, 'Gn 38:26'),
   ],
   tamar: [
     Q('Quem foi o primeiro marido de Tamar?', ['Selá', 'Judá', 'Er, filho de Judá', 'Perez'], 2, 'Gn 38:6'),
     Q('Quem era o sogro de Tamar?', ['Jacó', 'Rúben', 'Labão', 'Judá'], 3, 'Gn 38:11'),
     Q('Judá mandou Tamar esperar na casa do pai até quando?', ['Até Selá crescer', 'Até o fim da fome', 'Até a colheita', 'Para sempre'], 0, 'Gn 38:11'),
-    Q('O que Tamar pediu a Judá como garantia?', ['Dinheiro', 'O anel, o manto e o bordão dele', 'Uma ovelha', 'Uma casa'], 1, 'Gn 38:18'),
-    Q('O que Judá disse sobre Tamar quando viu as suas coisas?', ['"Ela é culpada"', '"Não conheço isso"', '"Ela é mais justa do que eu"', '"Ela roubou"'], 2, 'Gn 38:25-26'),
+    Q('O que Tamar pediu a Judá como garantia?', ['Dinheiro', 'O selo, o cordão e o cajado dele', 'Uma ovelha', 'Uma casa'], 1, 'Gn 38:18'),
+    Q('O que Judá disse sobre Tamar quando viu as suas coisas?', ['"Ela é culpada"', '"Não conheço isso"', '"Ela é mais correta do que eu"', '"Ela roubou"'], 2, 'Gn 38:25-26'),
     Q('Como se chamavam os gêmeos de Tamar?', ['Esaú e Jacó', 'Efraim e Manassés', 'Simeão e Levi', 'Perez e Zerá'], 3, 'Gn 38:29-30'),
   ],
   potifar: [
@@ -336,10 +336,10 @@ export const QUIZ_CARTAS = {
     Q('Quantos filhos e filhas Jó tinha?', ['Sete filhos e três filhas', 'Doze filhos', 'Dois filhos e uma filha', 'Dez filhas'], 0, 'Jó 1:2'),
     Q('Quantas ovelhas Jó tinha?', ['Mil', 'Sete mil', 'Cem', 'Setenta'], 1, 'Jó 1:3'),
     Q('O que Jó fazia depois dos banquetes dos filhos?', ['Dava outra festa', 'Viajava', 'Oferecia holocaustos por cada um deles', 'Nada'], 2, 'Jó 1:5'),
-    Q('O que Jó disse depois de perder bens e filhos?', ['"Por que eu?"', '"Vou embora daqui"', '"Isso não é justo"', '"O Senhor deu, e o Senhor tomou; bendito seja o nome do Senhor"'], 3, 'Jó 1:21'),
+    Q('O que Jó disse depois de perder bens e filhos?', ['"Por que eu?"', '"Vou embora daqui"', '"Isso não é justo"', '"O Senhor me deu, o Senhor tomou de volta; louvado seja o nome do Senhor"'], 3, 'Jó 1:21'),
     Q('Com o que Jó foi ferido no corpo?', ['Com chagas malignas da planta dos pés até o alto da cabeça', 'Com cegueira', 'Com febre', 'Com uma perna quebrada'], 0, 'Jó 2:7'),
-    Q('O que a mulher de Jó disse a ele?', ['"Vamos orar"', '"Amaldiçoa a Deus e morre"', '"Vai passar"', '"Chama os amigos"'], 1, 'Jó 2:9'),
-    Q('O que Jó respondeu à mulher?', ['"Você tem razão"', '"Vou embora"', '"Receberíamos o bem de Deus, e o mal não receberíamos?"', '"Não quero falar"'], 2, 'Jó 2:10'),
+    Q('O que a mulher de Jó disse a ele?', ['"Vamos orar"', '"Amaldiçoe Deus e morra"', '"Vai passar"', '"Chama os amigos"'], 1, 'Jó 2:9'),
+    Q('O que Jó respondeu à mulher?', ['"Você tem razão"', '"Vou embora"', '"Já recebemos tantas coisas boas de Deus, por que não receber também o mal?"', '"Não quero falar"'], 2, 'Jó 2:10'),
   ],
   elifaz: [
     Q('De onde era Elifaz?', ['De Uz', 'Era suíta', 'Era naamita', 'Era temanita'], 3, 'Jó 2:11'),

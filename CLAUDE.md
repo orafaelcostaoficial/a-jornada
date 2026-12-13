@@ -27,12 +27,12 @@ O canal de teste usa dados locais separados (`ajornada.teste.v2`) e não sincron
 (a não ser com `?nuvem=1`), para nunca bagunçar os dados reais da família.
 
 ## Método
-Uma sessão por dia: Antes de ler (cenário, gancho, repare) → Leitura (Bíblia Livre dentro do app,
+Uma sessão por dia: Antes de ler (cenário, gancho, repare) → Leitura (Nova Bíblia Viva dentro do app,
 NAA no site da SBB) → Entendi (por trás do texto + o que entendi) → Viver (conversa, para fazer, tempo com Deus).
 O "para fazer" volta em 3 dias ("como foi?"), mostrando a pergunta, a resposta e o passo combinado.
 **Todo texto de sessão segue a skill `jornada-escrita`** (campos `gancho`, `repare`, `portras`, `conversa`, `fazer`,
 `oracao`). Sessões ainda sem `gancho` usam o formato antigo (`contexto`, `notas`, `pergunta`) e continuam funcionando.
-Desde a v62: as eras 1 a 3 inteiras (78 sessões) estão no formato novo. Validar referências com `node` lendo `data/biblia/blivre` (todas as refs de `repare`, `portras`, `conversa` e `fazer` devem existir).
+Desde a v62: as eras 1 a 3 inteiras (78 sessões) estão no formato novo. Desde a v63: era 4, O Reino Unido (67 sessões, `data/era-reino-unido.js` + `quiz-cartas-reino-unido.js`), já nasce no formato novo; ids de sessão com o id do livro (`1sm-01`, `sl-25`), e `cenaDaSessao` separa pelo hífen. Os livros da era 4 ainda estão sem `slug` da NAA (botão da NAA não aparece) até conferir no site. Validar referências com `node ferramentas/validar_refs.mjs data data/biblia/onbv` (todas as refs citadas em `data/*.js` devem existir).
 Revisão em quiz com repetição espaçada (Leitner). Meta semanal 5 de 7 dias (sem streak que zera).
 
 ## Regras de conteúdo — inegociáveis
@@ -40,8 +40,10 @@ Revisão em quiz com repetição espaçada (Leitner). Meta semanal 5 de 7 dias (
 - Tradição/estudiosos (não o texto) são marcados como tal. Datas não informadas não são inventadas.
 - Não pressupor que a pessoa tenha Bíblia de Estudo (nem todos têm). NAA e Bíblia de Estudo NAA têm direitos da SBB: **nunca copiar** para o app. Conteúdo é paráfrase própria.
   NAA abre em `https://www.bibliaonline.com.br/naa/{slug}/{cap}` — conferir o slug no site antes (Jó=`jó`, João=`jo`).
-- Texto dentro do app: Bíblia Livre (BLIVRE), CC BY 4.0 BR, em `data/biblia/blivre/<n>.json` (n = ordem canônica,
-  formato `{cap: {verso: texto}}`). O crédito aparece no leitor — manter sempre.
+- Texto dentro do app (v64): Open Nova Bíblia Viva (Biblica, ONBV), **CC BY-SA 4.0**, em `data/biblia/onbv/<n>.json`
+  (n = ordem canônica, formato `{cap: {verso: texto}}`; chave `"0"` = título do salmo). Crédito + link da licença aparecem
+  no leitor — manter sempre; alterações descritas em `data/biblia/onbv/LEIA-ME.md`. É paráfrase: perguntas de quiz devem
+  usar fatos que aparecem na redação dela. A Bíblia Livre (até a v63) ficou em `data/biblia/blivre/`, fora do app.
 
 ## Tamanho das sessões (decidido: opção C)
 Meta: a Bíblia inteira em ~260 sessões = 1 ano no ritmo da meta (5 dias/semana); 7/sem ≈ 9 meses; 2–3/sem ≈ 2 anos.
@@ -52,7 +54,7 @@ Jesus 19 · Igreja 31 · Fim do Século I 6.
 
 ## Ordem e conteúdo
 Cronológica por livro (imagem @abibliadoprincipioaofim): 66 livros em 10 eras (`data/plano.js`).
-Conteúdo escrito: era 1 (Gênesis + Jó) em `data/era-principio.js` — INTRODUCOES, SESSOES, PERSONAGENS,
+Conteúdo escrito: eras 1 a 4 (`data/era-principio.js`, `era-moises.js`, `era-juizes.js`, `era-reino-unido.js`). Formato: — INTRODUCOES, SESSOES, PERSONAGENS,
 MARCOS, CARTAS (símbolo, raridade, título), CRIANCAS (pergunta por sessão).
 Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, marcar `conteudo: true` em
 `plano.js`, conferir e preencher os `slug` dos livros, adicionar cenas em `js/cenario.js` e incluir no `sw.js`.
@@ -72,7 +74,7 @@ Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, m
 - **Cartas por questionário** (decidido em 21/11/2026): ler a sessão só *apresenta* o personagem; a carta é ganha respondendo
   3 perguntas sorteadas do banco `data/quiz-cartas-<era>.js` (criança acerta 2, adulto 3; 3 tentativas; falhou → volta em 7 dias
   com perguntas novas; +5 XP). Banco por raridade: comum 5, rara 6, épica 8, lendária 9, só com o que já foi lido até a sessão
-  do personagem, com referência e na redação da Bíblia Livre. Cartas ganhas antes da regra foram mantidas (`modo: 'leitura'`).
+  do personagem, com referência e na redação da Nova Bíblia Viva (até a v63 era a Bíblia Livre; 52 perguntas ajustadas na v65). Cartas ganhas antes da regra foram mantidas (`modo: 'leitura'`).
   **Nova era: escrever o banco de perguntas junto com os personagens** (sem banco, a carta entra direto, como antes).
   **Uma carta por sessão** (22/11/2026, v40): ao concluir a sessão sai para conquistar o 1º personagem novo dela ("o da vez");
   + 1 da fila (o mais antigo); os outros novos vão para a fila; sessão sem personagem novo solta 1 da fila; a fila não aparece para o usuário (`fila()` em `jogo.js`, calculado das sessões concluídas).

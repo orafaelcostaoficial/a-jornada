@@ -1,5 +1,5 @@
 // Banco de perguntas das cartas — era 2 (Êxodo a Deuteronômio).
-// Mesma regra da era 1: só o que já foi lido até a sessão do personagem, com referência (Bíblia Livre).
+// Mesma regra da era 1: só o que já foi lido até a sessão do personagem, com referência (na redação da Nova Bíblia Viva, desde a v64).
 // Tamanho do banco pela raridade: comum 5, rara 6, épica 8, lendária 9.
 const Q = (q, op, a, ref) => ({ q, op, a, ref });
 
@@ -17,7 +17,7 @@ export const QUIZ_CARTAS = {
     Q('O que a filha de Faraó foi fazer no rio?', ['Lavar roupa', 'Pescar', 'Buscar água', 'Lavar-se'], 3, 'Êx 2:5'),
     Q('Quem ela mandou buscar a cesta?', ['Uma criada', 'Um soldado', 'O próprio pai', 'A irmã do menino'], 0, 'Êx 2:5'),
     Q('O que ela sentiu ao ver o menino chorando?', ['Medo', 'Compaixão', 'Raiva', 'Nada'], 1, 'Êx 2:6'),
-    Q('O que ela disse ao ver o menino?', ['"É filho de um rei"', '"É um anjo"', '"É dos meninos dos hebreus"', '"É um egípcio"'], 2, 'Êx 2:6'),
+    Q('O que ela disse ao ver o menino?', ['"É filho de um rei"', '"É um anjo"', '"Deve ser um menino hebreu"', '"É um egípcio"'], 2, 'Êx 2:6'),
     Q('Quem ela pagou para criar o menino?', ['Uma egípcia', 'Uma criada do palácio', 'Ninguém', 'A mãe do menino, que a irmã dele foi chamar'], 3, 'Êx 2:7-9'),
     Q('Que nome ela deu ao menino, e por quê?', ['Moisés, porque o tirou das águas', 'Arão, porque era forte', 'José, porque era bonito', 'Moisés, porque significa "rei"'], 0, 'Êx 2:10'),
   ],
@@ -66,7 +66,7 @@ export const QUIZ_CARTAS = {
     Q('O que Miriã tomou na mão?', ['Uma espada', 'Um pandeiro', 'Uma harpa', 'Uma tocha'], 1, 'Êx 15:20'),
     Q('Quem saiu atrás de Miriã?', ['Os soldados', 'Os anciãos', 'Todas as mulheres', 'As crianças'], 2, 'Êx 15:20'),
     Q('Como as mulheres acompanhavam Miriã?', ['Em silêncio', 'Chorando', 'Correndo', 'Com pandeiros e danças'], 3, 'Êx 15:20'),
-    Q('O que Miriã cantava?', ['"Cantai ao Senhor, porque em extremo se engrandeceu"', '"Vamos voltar ao Egito"', '"O deserto é grande"', '"Faraó é forte"'], 0, 'Êx 15:21'),
+    Q('O que Miriã cantava?', ['"Cantem ao Senhor, porque ele triunfou maravilhosamente"', '"Vamos voltar ao Egito"', '"O deserto é grande"', '"Faraó é forte"'], 0, 'Êx 15:21'),
     Q('Segundo o cântico, o que o Senhor lançou no mar?', ['As pedras', 'O cavalo e quem nele montava', 'O ouro do Egito', 'Os barcos'], 1, 'Êx 15:21'),
     Q('Quando Miriã cantou com as mulheres?', ['Antes de sair do Egito', 'No monte Sinai', 'Depois que Israel passou o mar em seco', 'Na entrada de Canaã'], 2, 'Êx 15:19-20'),
   ],
@@ -96,7 +96,7 @@ export const QUIZ_CARTAS = {
     Q('Com o que Deus encheu Bezalel, além do seu Espírito?', ['Com riquezas', 'Com sabedoria, inteligência e conhecimento', 'Com fama', 'Com soldados'], 1, 'Êx 31:3'),
     Q('Com quais materiais Bezalel ia trabalhar?', ['Só com barro', 'Com papel', 'Com ouro, prata, bronze, pedras e madeira', 'Com lã de ovelha'], 2, 'Êx 31:4-5'),
     Q('Quem Deus deu para ajudar Bezalel?', ['Josué', 'Arão', 'Hur', 'Aoliabe, da tribo de Dã'], 3, 'Êx 31:6'),
-    Q('Como Deus chamou Bezalel para a obra?', ['Pelo nome', 'Por sorteio', 'Por um anjo', 'Por uma voz no mar'], 0, 'Êx 31:2'),
+    Q('Quem escolheu Bezalel para a obra?', ['O Senhor', 'Os anciãos, por sorteio', 'O próprio povo', 'Arão'], 0, 'Êx 31:2'),
   ],
   // ── Levítico 8–10 ──
   nadabe: [
@@ -118,7 +118,7 @@ export const QUIZ_CARTAS = {
     Q('Calebe era de qual tribo?', ['Levi', 'Judá', 'Efraim', 'Dã'], 1, 'Nm 13:6'),
     Q('Quantos homens foram espiar a terra de Canaã?', ['Dois', 'Sete', 'Doze', 'Quarenta'], 2, 'Nm 13:2-16'),
     Q('Por quantos dias os espias andaram pela terra?', ['Sete dias', 'Três dias', 'Um ano', 'Quarenta dias'], 3, 'Nm 13:25'),
-    Q('O que Calebe disse ao povo quando os outros espias tiveram medo?', ['"Subamos logo e tomemos posse dela, porque com certeza podemos prevalecer"', '"Vamos voltar ao Egito"', '"Os gigantes são fortes demais"', '"Vamos esperar"'], 0, 'Nm 13:30'),
+    Q('O que Calebe disse ao povo quando os outros espias tiveram medo?', ['"Vamos partir e tomar a terra, porque é certo que vamos conquistá-la!"', '"Vamos voltar ao Egito"', '"Os gigantes são fortes demais"', '"Vamos esperar"'], 0, 'Nm 13:30'),
     Q('Quem estava junto com Calebe, falando a favor de entrar na terra?', ['Arão', 'Josué', 'Corá', 'Eleazar'], 1, 'Nm 14:6-9'),
     Q('Como Calebe e Josué descreveram a terra?', ['Seca e perigosa', 'Pequena e pobre', 'Muito boa, terra que flui leite e mel', 'Cheia de neve'], 2, 'Nm 14:7-8'),
     Q('O que o povo quis fazer com Calebe e Josué?', ['Fazê-los reis', 'Dar-lhes presentes', 'Mandá-los de volta', 'Apedrejá-los'], 3, 'Nm 14:10'),

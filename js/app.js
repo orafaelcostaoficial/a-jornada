@@ -181,12 +181,16 @@ async function instalar() {
         <button class="btn grande" data-fechar>Entendi</button></div>`);
 }
 
-// ─── Texto bíblico (Bíblia Livre, dentro do app) ───
+// ─── Texto bíblico (Open Nova Bíblia Viva, dentro do app; v64) ───
+// data/biblia/onbv/<n>.json = {cap: {verso: texto}}. A chave "0" de um capítulo é o título do salmo.
 const TEXTOS = {};
 async function textoLivro(livro) {
-  if (!TEXTOS[livro.n]) TEXTOS[livro.n] = fetch(`data/biblia/blivre/${livro.n}.json`).then((r) => r.json());
+  if (!TEXTOS[livro.n]) TEXTOS[livro.n] = fetch(`data/biblia/onbv/${livro.n}.json`).then((r) => r.json());
   return TEXTOS[livro.n];
 }
+const versosHTML = (pares) => pares.map(([v, txt]) => v === '0'
+  ? `<span class="v-titulo">${esc(txt)}</span>`
+  : `<span class="v"><sup>${v}</sup>${esc(txt)} </span>`).join('');
 const ir = (h) => { location.hash = h; };
 const fmtData = (d) => { const [, m, dd] = d.split('-'); return `${dd}/${m}`; };
 const eraDe = (s) => LIVROS[s.livro].era;
@@ -413,7 +417,7 @@ function folegoDeVida(perfilId, depois) {
     const box = o.querySelector('.overlay-in');
     box.innerHTML = `<div class="folego ok transforma">
       <div class="tf-cena"><span class="tf-luz"></span><span class="tf-po">${avatarHTML({}, [], 170)}</span><span class="tf-pers">${avatarHTML(alvo.avatar, J.itensAte(J.nivel(alvo.xp).n), 170)}</span>${graos}<span class="tf-flash"></span></div>
-      <p class="tf-verso">“…e assoprou em seu nariz sopro de vida; e foi o homem em alma vivente.” <i>Gn 2:7 (Bíblia Livre)</i></p>
+      <p class="tf-verso">“…e soprou em suas narinas o fôlego da vida, e ele tornou-se um ser vivo.” <i>Gn 2:7 (Nova Bíblia Viva)</i></p>
       <div class="tf-fim"><h2>${esc(a.nome)}</h2><p>${esc(a.frase)} <i>${esc(a.ref)}</i></p><button class="btn grande" data-fechar>Seguir a jornada</button></div></div>`;
     const f = box.querySelector('.transforma');
     requestAnimationFrame(() => f.classList.add('passo1'));
@@ -534,7 +538,7 @@ function telaDSessao(arg, passo = 0) {
       <div class="rot">Notas</div><ul class="notas">${x.notas.map(([ref, t]) => `<li><b>${esc(ref)}</b><span>${esc(t)}</span></li>`).join('')}</ul></section>
     ${(temCriancas || crianca) && x.crianca ? `<section class="kids">${ico('users-round')}<div><b>Para as crianças</b><p>${esc(x.crianca)}</p></div></section>` : ''}
     ${x.trechos.map((t) => `<section class="leitor trecho" data-trecho='${JSON.stringify(t)}'><h3>${esc(refTrecho(t))}</h3><div class="versos"><p class="dica">Carregando o texto…</p></div></section>`).join('')}
-    <p class="credito">Texto: Bíblia Livre (BLIVRE) © Diego Santos, Mario Sérgio e Marco Teles, 2018 · <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a></p>
+    <p class="credito">Texto: Biblica® Open Nova Bíblia Viva 2007 (Biblica, Inc.), convertido para o app · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
     <label class="check"><input type="checkbox" id="li" ${r.li ? 'checked' : ''}><span>Li ${x.trechos.length > 1 ? 'todos os trechos' : 'o texto'}</span></label>
     <button class="btn grande" data-acao="passo" data-passo="1" id="btn-li" ${r.li ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
   } else {
@@ -556,7 +560,7 @@ async function carregarTrechos() {
     const [l, c, a, b] = JSON.parse(el.dataset.trecho);
     try {
       const vs = (await textoLivro(LIVROS[l]))[c] || {};
-      el.querySelector('.versos').innerHTML = Object.entries(vs).filter(([v]) => Number(v) >= a && Number(v) <= (b || a)).map(([v, txt]) => `<span class="v"><sup>${v}</sup>${esc(txt)} </span>`).join('');
+      el.querySelector('.versos').innerHTML = versosHTML(Object.entries(vs).filter(([v]) => (v === '0' && a === 1) || (Number(v) >= a && Number(v) <= (b || a))));
     } catch { el.querySelector('.versos').innerHTML = '<p class="dica">Não consegui carregar o texto agora.</p>'; }
   }
 }
@@ -623,7 +627,7 @@ function telaSessao(id, passo = 0) {
     <div class="leitor-acoes">
       ${url ? `<a class="btn sec" href="${url}" target="_blank" rel="noopener">${ico('external-link')} Ler ${esc(livro.nome)} ${capAtual} na NAA</a>` : ''}
     </div>
-    <p class="credito">Texto: Bíblia Livre (BLIVRE) © Diego Santos, Mario Sérgio e Marco Teles, 2018 · <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a></p>
+    <p class="credito">Texto: Biblica® Open Nova Bíblia Viva 2007 (Biblica, Inc.), convertido para o app · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
     <label class="check"><input type="checkbox" id="li" ${r.li ? 'checked' : ''}><span>Li ${caps.length > 1 ? 'todo o trecho' : 'o texto'}</span></label>
     <button class="btn grande" data-acao="passo" data-passo="2" id="btn-li" ${r.li ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
   } else if (passo === 2) {
@@ -839,11 +843,11 @@ function abrirBiblia(sessaoId) {
     box.innerHTML = `<div class="biblia-topo"><button class="btn sec" data-bib="-1" ${cap <= 1 ? 'disabled' : ''}>${ico('chevron-left')}</button>
       <h3>${esc(livro.nome)} ${cap}</h3><button class="btn sec" data-bib="1" ${cap >= max ? 'disabled' : ''}>${ico('chevron-right')}</button></div>
       <div class="versos"><p class="dica">Carregando o texto…</p></div>
-      <p class="credito">Texto: Bíblia Livre (BLIVRE) © Diego Santos, Mario Sérgio e Marco Teles, 2018 · CC BY 4.0</p>
+      <p class="credito">Texto: Biblica® Open Nova Bíblia Viva 2007 (Biblica, Inc.), convertido para o app · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
       <button class="btn grande" data-fechar>Voltar às perguntas</button>`;
     try {
       const vs = (await textoLivro(livro))[cap] || {};
-      box.querySelector('.versos').innerHTML = Object.entries(vs).map(([v, txt]) => `<span class="v"><sup>${v}</sup>${esc(txt)} </span>`).join('');
+      box.querySelector('.versos').innerHTML = versosHTML(Object.entries(vs));
     } catch { box.querySelector('.versos').innerHTML = '<p class="dica">Não consegui carregar o texto agora.</p>'; }
   };
   o.addEventListener('click', (ev) => { const b = ev.target.closest('[data-bib]'); if (!b) return; cap = Math.min(max, Math.max(1, cap + Number(b.dataset.bib))); desenhar(); });
@@ -1334,7 +1338,7 @@ async function carregarLeitor(el) {
   try {
     const t = await textoLivro(livro);
     const versos = t[cap] || {};
-    el.querySelector('.versos').innerHTML = Object.entries(versos).map(([v, txt]) => `<span class="v"><sup>${v}</sup>${esc(txt)} </span>`).join('');
+    el.querySelector('.versos').innerHTML = versosHTML(Object.entries(versos));
   } catch {
     el.querySelector('.versos').innerHTML = '<p class="dica">Não consegui carregar o texto agora. Use o botão da NAA abaixo.</p>';
   }
