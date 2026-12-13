@@ -591,7 +591,7 @@ const tempoComDeus = (s) => `<section class="oracao">${ico('heart')}<div><b>Temp
 function telaSessao(id, passo = 0) {
   const s = J.sessaoPorId(id); const p = P();
   if (!s) return telaHoje();
-  if (!J.liberada(p, s)) return `${topo()}<section class="bloco"><p>Esta sessão ainda está bloqueada. Conclua as anteriores primeiro.</p><a class="btn" href="#/jornada">Voltar</a></section>`;
+  if (!J.liberada(p, s)) return `${topo()}<section class="bloco"><p>Esta ${s.infantil ? 'parada' : 'sessão'} ainda está bloqueada. Conclua as anteriores primeiro.</p><a class="btn" href="#/jornada">Voltar</a></section>`;
   if (s.infantil) return J.concluida(p, s.id) && passo === 0 && !EDITANDO[id] ? telaParadaFeita(s) : telaParada(s, passo);
   if (J.concluida(p, s.id) && passo === 0 && !EDITANDO[id]) return telaSessaoFeita(s);
 
