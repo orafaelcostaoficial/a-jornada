@@ -389,7 +389,7 @@ export const SESSOES = [
     fazer: "Davi disse: \"Tudo é teu, e o que recebemos da tua mão te damos\" (1Cr 29:14). Até o \"como foi?\", escolha algo seu (dinheiro, brinquedo, roupa ou tempo) e entregue com alegria para a obra de Deus ou para alguém que precisa, lembrando que tudo já era de Deus.",
     oracao: "Fique um minuto em silêncio. Depois ore: \"Senhor, tudo é teu. O que eu tenho, o que eu sou e o tempo que eu vivo são seus. Examina o meu coração e me ajuda a te servir de coração inteiro.\" Continue com as suas palavras.",
     personagens: [],
-    quiz: [{"q": "O que Davi disse ao abençoar o Senhor diante de todo o povo?", "op": ["Eu construí tudo com minhas mãos", "O templo é meu", "Salomão é maior que eu", "Tudo é teu, e o que recebemos da tua mão te damos"], "a": 3, "ref": "1Cr 29:14"}],
+    quiz: [{"q": "O que Davi disse ao abençoar o Senhor diante de todo o povo?", "op": ["Eu construí tudo com minhas mãos", "O templo é meu", "Salomão é maior que eu", "Tudo vem do Senhor, e nós só demos o que já era dele"], "a": 3, "ref": "1Cr 29:14"}],
   },
   {
     id: "sl-01",

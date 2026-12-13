@@ -80,14 +80,14 @@ export const QUIZ_CARTAS = {
   // ── Juízes 6–8 ──
   gideao: [
     Q('O que Gideão estava fazendo quando o anjo apareceu?', ['Cuidando das ovelhas', 'Construindo um altar', 'Malhando trigo na prensa de uvas, escondido dos midianitas', 'Dormindo'], 2, 'Jz 6:11'),
-    Q('Como o anjo chamou Gideão?', ['"Filho de Joás"', '"Rei de Israel"', '"Menino"', '"Homem esforçado"'], 3, 'Jz 6:12'),
+    Q('Como o anjo chamou Gideão?', ['"Filho de Joás"', '"Rei de Israel"', '"Menino"', '"Homem valente"'], 3, 'Jz 6:12'),
     Q('Como Gideão descreveu a si mesmo?', ['O menor na casa do pai, de uma família pobre em Manassés', 'O mais forte de Israel', 'Um grande guerreiro', 'Um sacerdote'], 0, 'Jz 6:15'),
     Q('Que nome Gideão deu ao altar que construiu em Ofra?', ['O Senhor é minha bandeira', 'O Senhor é paz', 'Deus que me vê', 'Betel'], 1, 'Jz 6:24'),
     Q('O que Deus mandou Gideão derrubar?', ['Uma torre', 'O muro de Jericó', 'O altar de Baal que era do seu pai', 'Uma casa'], 2, 'Jz 6:25'),
     Q('Que sinal Gideão pediu a Deus com um velo de lã?', ['Que o velo pegasse fogo', 'Que o velo voasse', 'Que o velo mudasse de cor', 'Que o orvalho caísse só no velo e a terra ficasse seca'], 3, 'Jz 6:37'),
     Q('Com quantos homens Gideão venceu os midianitas?', ['Trezentos', 'Dez mil', 'Trinta e dois mil', 'Mil'], 0, 'Jz 7:7'),
     Q('O que os homens de Gideão levavam nas mãos?', ['Espadas e escudos', 'Trombetas e cântaros vazios com tochas acesas dentro', 'Arcos e flechas', 'Pedras e fundas'], 1, 'Jz 7:16'),
-    Q('O que Gideão respondeu quando quiseram fazê-lo senhor sobre Israel?', ['"Aceito com alegria"', '"Meu filho será rei"', '"O Senhor será vosso Senhor"', '"Vou pensar"'], 2, 'Jz 8:23'),
+    Q('O que Gideão respondeu quando quiseram fazê-lo senhor sobre Israel?', ['"Aceito com alegria"', '"Meu filho será rei"', '"O Senhor será o nosso Rei"', '"Vou pensar"'], 2, 'Jz 8:23'),
   ],
   // ── Juízes 9–12 ──
   'abimeleque-jz': [
@@ -131,10 +131,10 @@ export const QUIZ_CARTAS = {
   ],
   sansao: [
     Q('Quem eram os pais de Sansão?', ['Jefté e a mulher', 'Gideão e a mulher', 'Eúde e a mulher', 'Manoá e a mulher'], 3, 'Jz 13:2,24'),
-    Q('Desde quando Sansão seria nazireu a Deus?', ['Desde o ventre da mãe', 'Desde os doze anos', 'Desde o casamento', 'Desde a primeira batalha'], 0, 'Jz 13:5,7'),
+    Q('Desde quando Sansão seria nazireu a Deus?', ['Desde o nascimento', 'Desde os doze anos', 'Desde o casamento', 'Desde a primeira batalha'], 0, 'Jz 13:5,7'),
     Q('O que Sansão fez com o leão jovem que veio bramando contra ele?', ['Fugiu', 'Despedaçou-o sem ter nada na mão', 'Amansou-o', 'Matou-o com uma espada'], 1, 'Jz 14:5-6'),
     Q('Com o que Sansão feriu mil homens?', ['Com uma espada', 'Com uma lança', 'Com uma queixada de asno', 'Com pedras'], 2, 'Jz 15:15'),
-    Q('Que segredo Sansão contou a Dalila?', ['Que bebia vinho', 'Que tinha um tesouro', 'Que conhecia os filisteus', 'Que navalha nunca tinha passado na sua cabeça'], 3, 'Jz 16:17'),
+    Q('Que segredo Sansão contou a Dalila?', ['Que bebia vinho', 'Que tinha um tesouro', 'Que conhecia os filisteus', 'Que o cabelo dele nunca tinha sido cortado'], 3, 'Jz 16:17'),
     Q('O que os filisteus fizeram com Sansão depois de prendê-lo?', ['Tiraram-lhe os olhos e o levaram a Gaza para moer no cárcere', 'Fizeram dele rei', 'Mandaram-no para o Egito', 'Soltaram-no'], 0, 'Jz 16:21'),
     Q('No fim, o que Sansão fez com as duas colunas da casa?', ['Abraçou-as e chorou', 'Apoiou-se nelas com força, e a casa caiu', 'Pintou-as', 'Fugiu por entre elas'], 1, 'Jz 16:29-30'),
     Q('Por quantos anos Sansão julgou Israel?', ['Quarenta', 'Seis', 'Vinte', 'Oitenta'], 2, 'Jz 15:20; 16:31'),
@@ -161,14 +161,14 @@ export const QUIZ_CARTAS = {
     Q('Quem era o marido de Noemi?', ['Boaz', 'Malom', 'Quiliom', 'Elimeleque'], 3, 'Rt 1:2'),
     Q('Como se chamavam os filhos de Noemi?', ['Malom e Quiliom', 'Perez e Zerá', 'Obede e Jessé', 'Caim e Abel'], 0, 'Rt 1:2'),
     Q('Que nome Noemi pediu para ser chamada ao voltar a Belém?', ['Rute', 'Mara', 'Ana', 'Sara'], 1, 'Rt 1:20'),
-    Q('O que Noemi disse sobre como tinha saído e voltado?', ['"Saí pobre e voltei rica"', '"Nunca deveria ter ido"', '"Eu me fui cheia, mas vazia me fez voltar o Senhor"', '"Voltei porque quis"'], 2, 'Rt 1:21'),
-    Q('Como Noemi chamou Boaz quando Rute contou onde tinha trabalhado?', ['Um estrangeiro', 'O rei de Belém', 'Um homem perigoso', 'Nosso parente, um dos nossos remidores'], 3, 'Rt 2:20'),
+    Q('O que Noemi disse sobre como tinha saído e voltado?', ['"Saí pobre e voltei rica"', '"Nunca deveria ter ido"', '"Parti de mãos cheias, mas o Senhor me trouxe de volta de mãos vazias"', '"Voltei porque quis"'], 2, 'Rt 1:21'),
+    Q('Como Noemi chamou Boaz quando Rute contou onde tinha trabalhado?', ['Um estrangeiro', 'O rei de Belém', 'Um homem perigoso', 'Um dos nossos parentes mais chegados, um dos nossos resgatadores'], 3, 'Rt 2:20'),
     Q('O que Noemi fez com o filho de Rute e Boaz?', ['Pôs no colo e foi a sua ama', 'Deu-lhe o nome de Elimeleque', 'Levou-o a Moabe', 'Nada'], 0, 'Rt 4:16'),
   ],
   rute: [
     Q('De que povo era Rute?', ['De Israel', 'Era moabita', 'Era egípcia', 'Era filisteia'], 1, 'Rt 1:4; 2:2'),
     Q('Quem era a cunhada que voltou para o seu povo?', ['Noemi', 'Mara', 'Orfa', 'Ana'], 2, 'Rt 1:14-15'),
-    Q('O que Rute disse a Noemi?', ['"Vou voltar para a minha mãe"', '"Vou casar em Moabe"', '"Não posso ir"', '"Teu povo será meu povo, e teu Deus meu Deus"'], 3, 'Rt 1:16'),
+    Q('O que Rute disse a Noemi?', ['"Vou voltar para a minha mãe"', '"Vou casar em Moabe"', '"Não posso ir"', '"O seu povo será o meu povo e o seu Deus será o meu Deus"'], 3, 'Rt 1:16'),
     Q('Quando Rute e Noemi chegaram a Belém?', ['No princípio da colheita das cevadas', 'No inverno', 'Na festa da Páscoa', 'No fim da colheita do trigo'], 0, 'Rt 1:22'),
     Q('O que Rute foi fazer no campo?', ['Plantar trigo', 'Colher espigas atrás dos ceifeiros', 'Cuidar de ovelhas', 'Vender pão'], 1, 'Rt 2:2-3'),
     Q('De quem era o campo onde Rute foi colher?', ['De Elimeleque', 'Do rei', 'De Boaz', 'De Orfa'], 2, 'Rt 2:3'),

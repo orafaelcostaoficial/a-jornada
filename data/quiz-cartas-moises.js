@@ -17,7 +17,7 @@ export const QUIZ_CARTAS = {
     Q('O que a filha de Faraó foi fazer no rio?', ['Lavar roupa', 'Pescar', 'Buscar água', 'Lavar-se'], 3, 'Êx 2:5'),
     Q('Quem ela mandou buscar a cesta?', ['Uma criada', 'Um soldado', 'O próprio pai', 'A irmã do menino'], 0, 'Êx 2:5'),
     Q('O que ela sentiu ao ver o menino chorando?', ['Medo', 'Compaixão', 'Raiva', 'Nada'], 1, 'Êx 2:6'),
-    Q('O que ela disse ao ver o menino?', ['"É filho de um rei"', '"É um anjo"', '"É dos meninos dos hebreus"', '"É um egípcio"'], 2, 'Êx 2:6'),
+    Q('O que ela disse ao ver o menino?', ['"É filho de um rei"', '"É um anjo"', '"Deve ser um menino hebreu"', '"É um egípcio"'], 2, 'Êx 2:6'),
     Q('Quem ela pagou para criar o menino?', ['Uma egípcia', 'Uma criada do palácio', 'Ninguém', 'A mãe do menino, que a irmã dele foi chamar'], 3, 'Êx 2:7-9'),
     Q('Que nome ela deu ao menino, e por quê?', ['Moisés, porque o tirou das águas', 'Arão, porque era forte', 'José, porque era bonito', 'Moisés, porque significa "rei"'], 0, 'Êx 2:10'),
   ],

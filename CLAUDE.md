@@ -74,7 +74,7 @@ Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, m
 - **Cartas por questionário** (decidido em 21/11/2026): ler a sessão só *apresenta* o personagem; a carta é ganha respondendo
   3 perguntas sorteadas do banco `data/quiz-cartas-<era>.js` (criança acerta 2, adulto 3; 3 tentativas; falhou → volta em 7 dias
   com perguntas novas; +5 XP). Banco por raridade: comum 5, rara 6, épica 8, lendária 9, só com o que já foi lido até a sessão
-  do personagem, com referência e na redação da Nova Bíblia Viva (até a v63 era a Bíblia Livre; 34 perguntas ajustadas na v64). Cartas ganhas antes da regra foram mantidas (`modo: 'leitura'`).
+  do personagem, com referência e na redação da Nova Bíblia Viva (até a v63 era a Bíblia Livre; 52 perguntas ajustadas na v65). Cartas ganhas antes da regra foram mantidas (`modo: 'leitura'`).
   **Nova era: escrever o banco de perguntas junto com os personagens** (sem banco, a carta entra direto, como antes).
   **Uma carta por sessão** (22/11/2026, v40): ao concluir a sessão sai para conquistar o 1º personagem novo dela ("o da vez");
   + 1 da fila (o mais antigo); os outros novos vão para a fila; sessão sem personagem novo solta 1 da fila; a fila não aparece para o usuário (`fila()` em `jogo.js`, calculado das sessões concluídas).
