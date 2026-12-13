@@ -1,5 +1,5 @@
 // Banco de perguntas das cartas — era 4 (O Reino Unido).
-// Mesma regra das eras anteriores: só o que já foi lido até a sessão do personagem, com referência (Bíblia Livre).
+// Mesma regra das eras anteriores: só o que já foi lido até a sessão do personagem, com referência (na redação da Nova Bíblia Viva, desde a v64).
 // Tamanho do banco pela raridade: comum 5, rara 6, épica 8, lendária 9.
 const Q = (q, op, a, ref) => ({ q, op, a, ref });
 
@@ -27,7 +27,7 @@ export const QUIZ_CARTAS = {
     Q('Quem eram os pais de Samuel?', ['Elcana e Ana', 'Abraão e Sara', 'Jessé e Raquel', 'Eli e Ana'], 0, '1Sm 1:19-20'),
     Q('Onde Samuel dormia quando o Senhor o chamou?', ['Em casa', 'No campo', 'Numa caverna', 'No templo do Senhor, onde estava a arca'], 3, '1Sm 3:3'),
     Q('Quantas vezes o Senhor chamou Samuel naquela noite?', ['Uma', 'Duas', 'Quatro', 'Três'], 2, '1Sm 3:4-10'),
-    Q('O que o Senhor fazia com as palavras de Samuel, conforme ele crescia?', ['Escrevia num livro', 'Deixava nenhuma cair por terra', 'Esquecia', 'Mudava'], 1, '1Sm 3:19'),
+    Q('O que o Senhor fazia com as palavras de Samuel, conforme ele crescia?', ['Escrevia num livro', 'Fazia cumprir tudo o que ele dizia', 'Esquecia', 'Mudava'], 1, '1Sm 3:19'),
     Q('De onde até onde todo Israel soube que Samuel era profeta?', ['De Dã até Berseba', 'Do Egito até a Babilônia', 'De Jericó até Ai', 'De Siló até Gate'], 0, '1Sm 3:20'),
     Q('O que Samuel mandou o povo tirar do meio deles, para voltar ao Senhor?', ['As armas', 'As tendas', 'Os animais', 'Os deuses estranhos'], 3, '1Sm 7:3-4'),
     Q('Onde Samuel reuniu o povo para orar por ele?', ['Em Belém', 'No Carmelo', 'Em Mispá', 'Em Hebrom'], 2, '1Sm 7:5'),
@@ -70,7 +70,7 @@ export const QUIZ_CARTAS = {
   ],
   golias: [
     Q('De que cidade era Golias?', ['Gaza', 'Jericó', 'Gate', 'Belém'], 2, '1Sm 17:4'),
-    Q('Qual era a altura de Golias?', ['Três côvados', 'Seis côvados e um palmo', 'Dez côvados', 'Dois côvados e meio'], 1, '1Sm 17:4'),
+    Q('Qual era a altura de Golias?', ['Um metro e oitenta', 'Dois metros e noventa', 'Quatro metros e meio', 'Dois metros e dez'], 1, '1Sm 17:4'),
     Q('Por quantos dias Golias desafiou o exército de Israel?', ['Quarenta', 'Sete', 'Doze', 'Três'], 0, '1Sm 17:16'),
     Q('O que Golias propôs a Israel?', ['Um acordo de paz', 'Que Israel fosse embora', 'Que pagassem tributo', 'Que um homem lutasse com ele, e o povo do perdedor serviria ao outro'], 3, '1Sm 17:8-9'),
     Q('Como reagiram Saul e todo Israel ao ouvir Golias?', ['Riram', 'Atacaram na hora', 'Ficaram assustados e com muito medo', 'Fizeram uma festa'], 2, '1Sm 17:11'),
@@ -97,7 +97,7 @@ export const QUIZ_CARTAS = {
   abner: [
     Q('Abner era chefe do exército de quem?', ['De Davi', 'De Saul', 'Dos filisteus', 'De Absalão'], 1, '1Sm 14:50'),
     Q('Quem Abner fez rei sobre Israel depois da morte de Saul?', ['Isbosete', 'Davi', 'Jônatas', 'Mefibosete'], 0, '2Sm 2:8-9'),
-    Q('Para onde Abner foi para fazer acordo com Davi?', ['Jerusalém', 'Siló', 'Belém', 'Hebrom'], 3, '2Sm 3:12,20'),
+    Q('Para onde Abner foi para fazer acordo com Davi?', ['Jerusalém', 'Siló', 'Belém', 'Hebrom'], 3, '2Sm 3:12,19-20'),
     Q('Quem matou Abner?', ['Davi', 'Saul', 'Joabe', 'Os filisteus'], 2, '2Sm 3:27'),
     Q('Como Davi reagiu à morte de Abner?', ['Ficou feliz', 'Chorou junto à sua sepultura', 'Não ligou', 'Deu uma festa'], 1, '2Sm 3:31-32'),
   ],
@@ -119,7 +119,7 @@ export const QUIZ_CARTAS = {
     Q('Por que Davi quis fazer bem a Mefibosete?', ['Porque ele era rico', 'Porque ele lutou bem', 'Por amor de Jônatas', 'Porque Natã pediu'], 2, '2Sm 9:1,7'),
     Q('Como Mefibosete chamou a si mesmo diante de Davi?', ['Rei', 'Cão morto', 'Herdeiro', 'Soldado'], 1, '2Sm 9:8'),
     Q('O que Davi devolveu a Mefibosete?', ['Todas as terras de Saul, seu avô', 'Uma espada', 'Uma coroa', 'Um cavalo'], 0, '2Sm 9:7'),
-    Q('Onde Mefibosete passou a comer?', ['Em casa sozinho', 'No templo', 'No campo', 'Sempre à mesa do rei'], 3, '2Sm 9:13'),
+    Q('Onde Mefibosete passou a comer?', ['Em casa sozinho', 'No templo', 'No campo', 'Sempre à mesa do rei'], 3, '2Sm 9:7,11'),
   ],
   joabe: [
     Q('Quem era a mãe de Joabe?', ['Ana', 'Mical', 'Zeruia', 'Abigail'], 2, '2Sm 2:13,18'),
@@ -184,7 +184,7 @@ export const QUIZ_CARTAS = {
     Q('Salomão conseguiu responder a todas as perguntas dela?', ['Não, a maioria ficou sem resposta', 'Sim, nada ficou escondido do rei', 'Só a metade', 'Ele não quis responder'], 1, '1Rs 10:3'),
     Q('O que a rainha disse que tinham contado a ela?', ['Nem a metade', 'Tudo exato', 'Coisas falsas', 'Muito mais do que era'], 0, '1Rs 10:7'),
     Q('Quem a rainha chamou de felizes?', ['Os soldados', 'Os vizinhos', 'Os mercadores', 'Os homens e os servos que estavam sempre diante de Salomão'], 3, '1Rs 10:8'),
-    Q('Quantos talentos de ouro ela deu ao rei?', ['Mil', 'Doze', 'Cento e vinte', 'Sete'], 2, '1Rs 10:10'),
+    Q('Quanto ouro ela deu de presente ao rei?', ['Doze quilos', 'Cem quilos', 'Quatro mil e duzentos quilos', 'Mil quilos'], 2, '1Rs 10:10'),
     Q('O que Salomão deu à rainha de Sabá?', ['Nada', 'Tudo o que ela quis e pediu', 'Só um cavalo', 'Uma espada'], 1, '1Rs 10:13'),
   ],
   // ── 1 Reis 12–16 ──
@@ -234,7 +234,7 @@ export const QUIZ_CARTAS = {
   ],
   // ── 1 Reis 20–22 ──
   acabe: [
-    Q('Quem era o pai de Acabe?', ['Jeroboão', 'Salomão', 'Quis', 'Onri'], 3, '1Rs 16:29'),
+    Q('Quem era o pai de Acabe?', ['Jeroboão', 'Salomão', 'Quis', 'Onri'], 3, '1Rs 16:29-30'),
     Q('Com quem Acabe se casou?', ['Mical', 'Abigail', 'Jezabel', 'Bate-Seba'], 2, '1Rs 16:31'),
     Q('O que Acabe queria de Nabote?', ['A casa dele', 'A vinha dele', 'O cavalo dele', 'A filha dele'], 1, '1Rs 21:2'),
     Q('O que Acabe fez quando Nabote não quis vender?', ['Foi para casa triste e irritado, deitou-se e não comeu', 'Riu', 'Ofereceu mais dinheiro', 'Esqueceu'], 0, '1Rs 21:4'),

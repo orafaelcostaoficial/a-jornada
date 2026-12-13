@@ -286,7 +286,7 @@ export const SESSOES = [
     personagens: ['manoa', 'sansao', 'dalila'], marco: 'sansao',
     pergunta: 'Sansão tinha um dom enorme e brincava com ele. Que dom Deus lhe deu que você precisa levar a sério?',
     quiz: [
-      { q: 'O que nunca podia passar na cabeça de Sansão?', op: ['Óleo', 'Navalha', 'Coroa', 'Cinza'], a: 1, ref: 'Jz 13:5' },
+      { q: 'O que nunca poderia ser feito com o cabelo de Sansão?', op: ['Ser ungido com óleo', 'Ser cortado', 'Ser coberto', 'Ser lavado'], a: 1, ref: 'Jz 13:5' },
       { q: 'Que animal Sansão despedaçou com as mãos?', op: ['Um urso', 'Um lobo', 'Um leão', 'Um touro'], a: 2, ref: 'Jz 14:5-6' },
       { q: 'O que Sansão não sabia quando acordou sem o cabelo?', op: ['Que era noite', 'Que o Senhor tinha se retirado dele', 'Que Dalila tinha fugido', 'Que estava em Gaza'], a: 1, ref: 'Jz 16:20' }] },
 

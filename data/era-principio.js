@@ -681,7 +681,7 @@ export const SESSOES = [
     ],
     personagens: [],
     pergunta: 'Se você revisasse sua vida área por área como Jó em 31, onde precisaria de ajuste?',
-    quiz: [{ q: 'O que Jó diz ter feito em Jó 31:1?', op: ['Um voto de silêncio', 'Um pacto com os próprios olhos', 'Um juramento de vingança', 'Um sacrifício pelos amigos'], a: 1, ref: 'Jó 31:1' }] },
+    quiz: [{ q: 'Com quem Jó diz ter feito um trato em Jó 31:1?', op: ['Com os amigos', 'Com Deus', 'Com a esposa', 'Com os filhos'], a: 1, ref: 'Jó 31:1' }] },
 
   { id: 'jo-07', livro: 'jo', caps: [32, 37], titulo: 'Eliú',
     cenario: 'Um quarto personagem, até então calado, toma a palavra.',

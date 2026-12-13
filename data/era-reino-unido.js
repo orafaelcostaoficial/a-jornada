@@ -479,7 +479,7 @@ export const SESSOES = [
     fazer: "O Salmo 27 termina dizendo: espere no Senhor, seja forte e corajoso (Sl 27:14). Escreva esse versículo num cartão e entregue a alguém que está passando por medo ou espera, até o \"como foi?\".",
     oracao: "Fique um minuto em silêncio. Depois ore: \"Senhor, o Senhor é a minha luz e a minha salvação; de quem eu vou ter medo? Uma coisa eu te peço: estar perto de ti todos os dias da minha vida.\" Continue com as suas palavras.",
     personagens: [],
-    quiz: [{"q": "Qual era a única coisa que o salmista pedia no Salmo 27?", "op": ["Riquezas", "Morar na casa do Senhor todos os dias da vida", "Vencer os inimigos", "Ser rei"], "a": 1, "ref": "Sl 27:4"}],
+    quiz: [{"q": "Qual era a única coisa que o salmista pedia no Salmo 27?", "op": ["Riquezas", "Viver toda a vida na presença do Senhor", "Vencer os inimigos", "Ser rei"], "a": 1, "ref": "Sl 27:4"}],
   },
   {
     id: "sl-07",
@@ -494,7 +494,7 @@ export const SESSOES = [
     fazer: "Davi jejuou e orou até por quem o tratava mal (Sl 35:13). Por 3 dias, faça um jejum de algo (crianças: tela, doce ou um jogo, combinado com a família; adultos: pode ser de comida, do jeito que a sua saúde permitir) e use esse tempo para orar por alguém que te magoou.",
     oracao: "Fique um minuto em silêncio. Depois ore: \"Senhor, eu não quero mais ficar calado sobre o meu pecado. Eu confesso: (fale com as suas palavras). Obrigado porque o Senhor perdoa. Provai e vede que o Senhor é bom!\" Continue com as suas palavras.",
     personagens: [],
-    quiz: [{"q": "O que aconteceu com o salmista enquanto ele se calou sobre o pecado?", "op": ["Os ossos se envelheceram e ele gemia o dia todo", "Ficou feliz", "Ficou rico", "Nada mudou"], "a": 0, "ref": "Sl 32:3"}],
+    quiz: [{"q": "O que aconteceu com o salmista enquanto ele se calou sobre o pecado?", "op": ["Ficou muito fraco e gemia de dor o dia inteiro", "Ficou feliz", "Ficou rico", "Nada mudou"], "a": 0, "ref": "Sl 32:3"}],
   },
   {
     id: "sl-08",
@@ -539,7 +539,7 @@ export const SESSOES = [
     fazer: "Deus mandou aquietar-se (Sl 46:10). Por 3 dias, separe 5 minutos de silêncio total, sem celular e sem falar, só lembrando que Deus é Deus. Depois, termine com uma oração de entrega.",
     oracao: "Fique um minuto em silêncio. Depois ore: \"Senhor, o Senhor é o meu refúgio e a minha fortaleza. Eu me aquieto agora e lembro que o Senhor é Deus. O que me preocupa está nas suas mãos.\" Continue com as suas palavras.",
     personagens: [],
-    quiz: [{"q": "O que Deus diz no Salmo 46:10?", "op": ["Corram e lutem", "Aquietai-vos e sabei que eu sou Deus", "Construam um templo", "Chorem e lamentem"], "a": 1, "ref": "Sl 46:10"}],
+    quiz: [{"q": "O que Deus diz no Salmo 46:10?", "op": ["Corram e lutem", "Fiquem quietos e saibam que eu sou Deus", "Construam um templo", "Chorem e lamentem"], "a": 1, "ref": "Sl 46:10"}],
   },
   {
     id: "sl-11",
