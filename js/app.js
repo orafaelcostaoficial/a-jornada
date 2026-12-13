@@ -40,7 +40,7 @@ function resumo(p) {
   const xpSemana = p.log.filter((l) => s.dias.includes(l.data)).reduce((t, l) => t + l.xp, 0);
   const mes = store.hoje().slice(0, 7);
   const xpMes = p.log.filter((l) => l.data.startsWith(mes)).reduce((t, l) => t + l.xp, 0);
-  const capitulos = J.concluidas(p).reduce((t, x) => t + x.caps[1] - x.caps[0] + 1, 0);
+  const capitulos = J.concluidas(p).reduce((t, x) => t + (x.trechos ? new Set(x.trechos.map((tr) => tr[0] + tr[1])).size : x.caps[1] - x.caps[0] + 1), 0);
   return { xpSemana, semana: s.dias[0], sessaoAtual: prox ? prox.id : 'fim', era: prox ? LIVROS[prox.livro].era : null, xpMes, mes, capitulos };
 }
 let timerSync = null;
@@ -296,9 +296,9 @@ function abrirXP() {
     <div class="xp-hist">${ult.map((u) => `<div><small>${dataCurta(u.data)}</small><span>${u.g === 'acerto' ? `${u.n} acerto${u.n > 1 ? 's' : ''} no quiz` : esc(u.txt)}</span><b>+${u.xp}</b></div>`).join('')}</div>` : ''}
     <div class="xp-sec">Como ganhar XP</div>
     <div class="xp-como">
-      <span>Concluir uma sessão <b>+${J.XP.sessao}</b></span><span>1ª e 2ª sessão do dia <b>XP cheio</b></span><span>3ª sessão no mesmo dia <b>metade</b></span><span>4ª em diante no mesmo dia <b>¼</b></span><span>Escrever a aplicação <b>+${J.XP.aplicacao}</b></span>
+      <span>Concluir uma ${J.ehInfantil(p) ? 'parada' : 'sessão'} <b>+${J.XP.sessao}</b></span><span>1ª e 2ª do dia <b>XP cheio</b></span><span>3ª no mesmo dia <b>metade</b></span><span>4ª em diante no mesmo dia <b>¼</b></span><span>Escrever a aplicação <b>+${J.XP.aplicacao}</b></span>
       <span>Contar "como foi?" <b>+${J.XP.revisao}</b></span><span>Acerto na revisão <b>+${J.XP.acerto}</b></span>
-      <span>Meta da semana (5 dias) <b>+${J.FAIXAS_SEMANA[0].xp}</b></span><span>Concluir um livro <b>+${J.XP.livro}</b></span>
+      <span>Meta da semana (${J.metaSemana(p)} dias) <b>+${J.faixasSemana(p)[0].xp}</b></span><span>Concluir um livro <b>+${J.XP.livro}</b></span>
       <span>Concluir uma era <b>+${J.XP.era}</b></span><span>Completar um desafio <b>+${J.XP.livro}</b></span></div>
     <button class="btn grande" data-fechar>Fechar</button></div>`);
 }
@@ -345,14 +345,15 @@ function semana(p) {
   const s = J.semanaAtual(p); const h = store.hoje(); const seg = s.dias[0];
   const letras = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
   const anterior = store.somarDias(seg, -7);
-  const seqMeta = J.bateuFaixa(p, seg, 5) ? J.sequencia(p, seg, 5) : J.sequencia(p, anterior, 5);
-  const seqFech = J.bateuFaixa(p, seg, 7) ? J.sequencia(p, seg, 7) : J.sequencia(p, anterior, 7);
+  const inf = J.ehInfantil(p); const meta = J.metaSemana(p);
+  const seqMeta = J.bateuFaixa(p, seg, meta) ? J.sequencia(p, seg, meta) : J.sequencia(p, anterior, meta);
+  const seqFech = inf ? 0 : J.bateuFaixa(p, seg, 7) ? J.sequencia(p, seg, 7) : J.sequencia(p, anterior, 7);
   return `<section class="bloco semana">
-    <div class="bloco-tit"><span>Esta semana</span><span class="${s.feitos >= J.META_SEMANA ? 'ok' : ''}">${s.feitos}/7 dias</span></div>
+    <div class="bloco-tit"><span>Esta semana</span><span class="${s.feitos >= meta ? 'ok' : ''}">${s.feitos}/7 dias</span></div>
     <div class="dias">${s.dias.map((d, i) => `<div class="dia ${s.ativos.has(d) ? 'feito' : ''} ${d === h ? 'hoje' : ''}">${s.ativos.has(d) ? ico('check') : letras[i]}</div>`).join('')}</div>
-    <div class="faixas">${J.FAIXAS_SEMANA.map((f) => `<span class="faixa ${J.bateuFaixa(p, seg, f.dias) ? 'on' : ''}"><b>${f.dias} dias</b><small>${f.dias === 7 ? 'fechada · ' : ''}+${f.xp} XP</small></span>`).join('')}</div>
+    <div class="faixas">${J.faixasSemana(p).map((f) => `<span class="faixa ${J.bateuFaixa(p, seg, f.dias) ? 'on' : ''}"><b>${f.dias} dias</b><small>${f.dias === 7 ? 'fechada · ' : ''}+${f.xp} XP</small></span>`).join('')}</div>
     ${seqMeta || seqFech ? `<div class="seqs">${seqMeta ? `<span>${ico('flame')} ${seqMeta} semana${seqMeta > 1 ? 's' : ''} batendo a meta</span>` : ''}${seqFech ? `<span>${ico('crown')} ${seqFech} semana${seqFech > 1 ? 's' : ''} fechada${seqFech > 1 ? 's' : ''}</span>` : ''}</div>` : ''}
-    <p class="dica">Semanas seguidas dão bônus extra: +${J.SEQ.meta.porSemana} XP por semana batendo a meta e +${J.SEQ.fechada.porSemana} XP por semana fechada. Perder uma semana só zera a sequência, nunca o que você já ganhou.</p>
+    <p class="dica">${inf ? `Na trilha infantil a meta é ${meta} dias na semana. Semanas seguidas batendo a meta dão +${J.SEQ.meta.porSemana} XP extra por semana.` : `Semanas seguidas dão bônus extra: +${J.SEQ.meta.porSemana} XP por semana batendo a meta e +${J.SEQ.fechada.porSemana} XP por semana fechada.`} Perder uma semana só zera a sequência, nunca o que você já ganhou.</p>
   </section>`;
 }
 
@@ -379,7 +380,8 @@ function capturarForm() {
 
 function telaPerfilForm(editId) {
   const p = editId ? RAIZ.perfis[editId] : null;
-  const f = FORM ||= { apelido: p?.apelido || '', tipo: p?.tipo || (perfis().length ? 'crianca' : 'adulto'), avatar: { ...(p?.avatar || { personagem: null }) } };
+  const tipo0 = p?.tipo || (perfis().length ? 'crianca' : 'adulto');
+  const f = FORM ||= { apelido: p?.apelido || '', tipo: tipo0, trilha: p ? (p.trilha || 'adulta') : (TRILHA_INFANTIL && tipo0 === 'crianca' ? 'infantil' : 'adulta'), novo: !p, avatar: { ...(p?.avatar || { personagem: null }) } };
   const itens = J.itensAte(p ? J.nivel(p.xp).n : 1);
   const esc1 = f.avatar.personagem ? AVATARES.find((a) => a.id === f.avatar.personagem) : null;
   return `<header class="topo-sec"><a class="voltar" href="${perfis().length ? '#/perfil' : '#/hoje'}">${ico('chevron-left')}</a><h2>${p ? 'Editar viajante' : 'Novo viajante'}</h2></header>
@@ -392,6 +394,9 @@ function telaPerfilForm(editId) {
     <p class="dica">É como este viajante aparece no app, para a família e no ranking geral de todos os usuários. O app não guarda nome real: prefira um apelido.</p>
     <div class="rot">Perfil</div>
     <div class="seg">${[['adulto', 'Adulto'], ['crianca', 'Criança']].map(([v, t]) => `<button class="${f.tipo === v ? 'on' : ''}" data-acao="f-tipo" data-v="${v}">${t}</button>`).join('')}</div>
+    ${TRILHA_INFANTIL ? `<div class="rot">Trilha</div>
+    <div class="seg">${[['adulta', 'Adulta'], ['infantil', 'Infantil (8 a 13)']].map(([v, t]) => `<button class="${f.trilha === v ? 'on' : ''}" data-acao="f-trilha" data-v="${v}">${t}</button>`).join('')}</div>
+    <p class="dica">A trilha infantil acompanha a adulta com textos próprios, mais curtos, e trechos escolhidos da Bíblia. Dá para trocar quando quiser: o que já foi feito em cada trilha continua guardado.</p>` : ''}
     ${p?.avatar?.personagem ? `<div class="rot">Trocar de personagem</div>${galeriaPersonagens(f.avatar.personagem)}` : ''}
     <button class="btn grande" data-acao="f-salvar" data-id="${editId || ''}">${p ? 'Salvar' : 'Começar a jornada'}</button>
     ${p && perfis().length > 1 ? `<button class="btn perigo-sec" data-acao="f-remover" data-id="${editId}">Remover este viajante</button>` : ''}
@@ -429,6 +434,8 @@ function folegoDeVida(perfilId, depois) {
 }
 
 let FORM = null;
+// v66: a trilha infantil só aparece no canal de teste até o Rafael liberar no app oficial.
+const TRILHA_INFANTIL = CANAL_TESTE;
 
 function telaHoje() {
   const p = P(); const nv = J.nivel(p.xp);
@@ -436,10 +443,10 @@ function telaHoje() {
   const aplic = J.aplicacoesParaRevisar(p);
   const quiz = J.quizPendente(p);
   const feitaHoje = p.log.some((l) => l.tipo === 'sessao' && l.data === store.hoje());
-  const est = J.estagio(nv.n);
+  const est = J.estagio(nv.n); const inf = J.ehInfantil(p);
 
   const missoes = [
-    { feito: feitaHoje, ico: 'book-open', txt: 'Fazer a sessão do dia', xp: `+${J.XP.sessao}–${J.XP.sessao + J.XP.aplicacao}`, href: prox ? `#/sessao/${prox.id}` : null },
+    { feito: feitaHoje, ico: 'book-open', txt: inf ? 'Fazer a parada do dia' : 'Fazer a sessão do dia', xp: `+${J.XP.sessao}–${J.XP.sessao + J.XP.aplicacao}`, href: prox ? `#/sessao/${prox.id}` : null },
     quiz.length ? { feito: false, ico: 'medal', txt: `Revisar ${quiz.length} pergunta${quiz.length > 1 ? 's' : ''}`, xp: `+${J.XP.acerto} cada`, href: '#/revisao' } : null,
     ...J.cartasDisponiveis(p).slice(0, 2).map((id) => ({ feito: false, ico: 'layers', txt: `Conquistar uma carta ${RARIDADE[(J.CARTAS[id] || [])[1] || 'comum'].nome.toLowerCase()}`, xp: `+${J.XP.carta}`, href: `#/conquistar/${id}` })),
     ...aplic.map((s) => ({ feito: false, ico: 'heart', txt: `Como foi o desafio de ${s.titulo}? (${J.refSessao(s)})`, xp: `+${J.XP.revisao}`, href: `#/aplicacao/${s.id}` })),
@@ -454,12 +461,13 @@ function telaHoje() {
   ${!p.avatar?.personagem && J.concluidas(p).length ? `<button class="aviso grande-aviso" data-acao="escolher-personagem">${ico('sparkles')}<span><b>Receba o fôlego de vida</b><br>Escolha o personagem que vai te acompanhar.</span>${ico('chevron-right')}</button>` : ''}
   ${cartaoInstalar(true)}
   ${prox ? `<a class="missao" href="#/sessao/${prox.id}" style="--c:${COR_ERA[eraDe(prox)]}">
-      <div class="missao-top"><span>${feitaHoje ? 'Quer avançar mais?' : 'Sessão de hoje'}</span><span>${esc(ERAS.find((e) => e.id === eraDe(prox)).nome)}</span></div>
+      <div class="missao-top"><span>${feitaHoje ? 'Quer avançar mais?' : inf ? 'Parada de hoje' : 'Sessão de hoje'}</span><span>${esc(ERAS.find((e) => e.id === eraDe(prox)).nome)}</span></div>
       <div class="missao-ref">${esc(J.refSessao(prox))}</div>
       <div class="missao-tit">${esc(prox.titulo)}</div>
       <div class="missao-go">Começar ${ico('chevron-right')}<span class="missao-xp">+${J.xpRitmo(J.XP.sessao, J.fatorProxima(p))} XP</span></div>
 
     </a>`
+    : inf ? `<section class="bloco"><b>Você chegou ao fim das paradas escritas!</b><p>As próximas paradas da trilha infantil estão sendo preparadas. Enquanto isso, conquiste as cartas e releia as paradas.</p></section>`
     : `<section class="bloco"><b>Você chegou ao fim do conteúdo escrito!</b><p>A próxima era está sendo preparada. Enquanto isso, revise as perguntas e releia as sessões.</p></section>`}
   ${J.desafiosVisiveis(CANAL_TESTE).map((d) => cartaoDesafio(p, d)).join('')}
   <section class="bloco"><div class="bloco-tit"><span>Missões</span></div>
@@ -584,12 +592,13 @@ function telaSessao(id, passo = 0) {
   const s = J.sessaoPorId(id); const p = P();
   if (!s) return telaHoje();
   if (!J.liberada(p, s)) return `${topo()}<section class="bloco"><p>Esta sessão ainda está bloqueada. Conclua as anteriores primeiro.</p><a class="btn" href="#/jornada">Voltar</a></section>`;
+  if (s.infantil) return J.concluida(p, s.id) && passo === 0 && !EDITANDO[id] ? telaParadaFeita(s) : telaParada(s, passo);
   if (J.concluida(p, s.id) && passo === 0 && !EDITANDO[id]) return telaSessaoFeita(s);
 
   const livro = LIVROS[s.livro]; const r = rascunho(id);
   const crianca = p.tipo === 'crianca';
   const temCriancas = perfis().some((x) => x.tipo === 'crianca');
-  const primeiraDoLivro = J.SESSOES.find((x) => x.livro === s.livro).id === s.id;
+  const primeiraDoLivro = J.trilha(p).find((x) => x.livro === s.livro)?.id === s.id;
   const novo = novoFormato(s);
   const passos = novo ? ['Antes de ler', 'Leitura', 'Entendi', 'Viver'] : ['Contexto', 'Leitura', 'Entendi', 'Aplicação'];
   const barra = `<div class="passos">${passos.map((t, i) => `<span class="${i < passo ? 'ok' : ''} ${i === passo ? 'atual' : ''}"><i>${i < passo ? ico('check') : i + 1}</i>${t}</span>`).join('')}</div>`;
@@ -640,7 +649,8 @@ function telaSessao(id, passo = 0) {
     </section>
     <button class="btn grande" data-acao="passo" data-passo="3" id="btn-entendi" ${r.entendi?.trim() ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
   } else {
-    const outros = perfis().filter((x) => x.id !== p.id);
+    // Criança na trilha infantil entra junto quando tem a parada desta sessão liberada (conclui a parada dela).
+    const outros = perfis().filter((x) => x.id !== p.id && (!J.ehInfantil(x) || (J.paradaDaSessao(s.id) && J.liberada(x, J.paradaDaSessao(s.id)) && !J.concluida(x, J.paradaDaSessao(s.id).id))));
     const xpA = J.concluida(p, s.id) ? J.XP.aplicacao : J.xpRitmo(J.XP.aplicacao, J.fatorProxima(p));
     corpo = novo ? `
     <section class="bloco">
@@ -671,6 +681,80 @@ function telaSessao(id, passo = 0) {
   return cabSessao(s) + barra + `<div class="anima">${corpo}</div>`;
 }
 const EDITANDO = {};
+
+// ─── v66: trilha infantil (8 a 13 anos) ───
+// Cada parada acompanha uma sessão adulta, com história recontada, trechos escolhidos da NBV, versículo,
+// conversa, um passo para fazer e oração. Não pede "o que entendi": a conversa é o centro.
+const rotCaps = (s) => {
+  if (!s.trechos) return `${s.caps[0]}${s.caps[1] !== s.caps[0] ? '–' + s.caps[1] : ''}`;
+  const cs = [...new Set(s.trechos.map((t) => t[1]))].sort((a, b) => a - b); const partes = [];
+  for (const c of cs) { const u = partes.at(-1); if (u && c === u[1] + 1) u[1] = c; else partes.push([c, c]); }
+  return partes.map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(', ');
+};
+const versiculoHTML = (s) => `<section class="versiculo">${ico('scroll-text')}<div><b>Versículo para guardar</b><p>“${esc(s.versiculo.t)}”</p><small>${esc(s.versiculo.ref)} · NBV</small></div></section>`;
+const CREDITO_NBV = '<p class="credito">Texto: Biblica® Open Nova Bíblia Viva 2007 (Biblica, Inc.), convertido para o app · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>';
+
+function telaParada(s, passo = 0) {
+  const p = P(); const r = rascunho(s.id);
+  const passos = ['Antes de ler', 'A história', 'Na Bíblia', 'Viver'];
+  const barra = `<div class="passos">${passos.map((t, i) => `<span class="${i < passo ? 'ok' : ''} ${i === passo ? 'atual' : ''}"><i>${i < passo ? ico('check') : i + 1}</i>${t}</span>`).join('')}</div>`;
+  let corpo;
+  if (passo === 0) {
+    corpo = `<section class="folha">
+      ${s.ponte ? `<div class="rot">${ico('footprints')} Desde a última parada</div><p>${esc(s.ponte)}</p>` : ''}
+      <div class="rot">Cenário</div><p class="cenario">${ico('map')} ${esc(s.cenario)}</p>
+      <p class="gancho">${esc(s.gancho)}</p>
+      <div class="rot">${ico('eye')} Repare na leitura</div>${listaRepare(s)}
+    </section>
+    <button class="btn grande" data-acao="passo" data-passo="1">Ver a história ${ico('chevron-right')}</button>`;
+  } else if (passo === 1) {
+    corpo = `<section class="folha historia"><div class="rot">${ico('book-open')} A história</div>${s.historia.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+    ${s.pequenos?.length ? `<section class="kids">${ico('users-round')}<div><b>Para os pequenos <em>opcional</em></b><p>${s.pequenos.map(esc).join(' ')}</p><small class="dica">Para ler em voz alta para os irmãos menores.</small></div></section>` : ''}
+    <button class="btn grande" data-acao="passo" data-passo="2">Ler na Bíblia ${ico('chevron-right')}</button>`;
+  } else if (passo === 2) {
+    corpo = `<details class="repare-lembrete"><summary>${ico('eye')} Repare na leitura</summary>${listaRepare(s)}</details>
+    ${s.trechos.map((t) => `<section class="leitor trecho" data-trecho='${JSON.stringify(t)}'><h3>${esc(refTrecho(t))}</h3><div class="versos"><p class="dica">Carregando o texto…</p></div></section>`).join('')}
+    ${CREDITO_NBV}
+    <label class="check"><input type="checkbox" id="li" ${r.li ? 'checked' : ''}><span>Li ${s.trechos.length > 1 ? 'todos os trechos' : 'o trecho'}</span></label>
+    <button class="btn grande" data-acao="passo" data-passo="3" id="btn-li" ${r.li ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
+  } else {
+    const feita = J.concluida(p, s.id);
+    const xpA = feita ? J.XP.aplicacao : J.xpRitmo(J.XP.aplicacao, J.fatorProxima(p));
+    const outros = feita ? [] : perfis().filter((o) => o.id !== p.id && J.ehInfantil(o) && J.liberada(o, s) && !J.concluida(o, s.id));
+    corpo = `<section class="bloco">
+      <div class="rot">${ico('messages-square')} Para conversar</div><p class="pergunta">${esc(s.conversa)}</p>
+      <label class="rot" for="conversa">Minha resposta <em>opcional</em></label>
+      <textarea id="conversa" rows="3" placeholder="Pode ser uma frase. &quot;Ainda não sei&quot; também vale.">${esc(r.conversa || '')}</textarea>
+    </section>
+    ${versiculoHTML(s)}
+    <section class="bloco fazer">
+      <div class="rot">${ico('footprints')} Para fazer</div><p class="pergunta">${esc(s.fazer)}</p>
+      <label class="rot" for="aplicacao">O que eu vou fazer <em>+${xpA} XP</em></label>
+      <textarea id="aplicacao" rows="3" placeholder="O que, quando e com quem. Em ${J.DIAS_PARA_REVISAR_APLICACAO} dias o app pergunta como foi.">${esc(r.aplicacao || '')}</textarea>
+    </section>
+    ${outros.length ? `<section class="bloco"><div class="rot">Fizeram junto</div>
+      <div class="juntos">${outros.map((o) => `<button class="junto ${r.juntos?.includes(o.id) ? 'on' : ''}" data-acao="junto" data-p="${o.id}">${avatarHTML(o.avatar, J.itensAte(J.nivel(o.xp).n), 30)}<span>${esc(nomePublico(o))}</span></button>`).join('')}</div>
+      <small class="dica">Quem for marcado também conclui esta parada e ganha XP e cartas.</small></section>` : ''}
+    ${tempoComDeus(s)}
+    <button class="btn grande ouro" data-acao="concluir" data-id="${s.id}">${feita ? 'Salvar anotações' : 'Concluir parada'}</button>`;
+  }
+  return cabSessao(s, `Parada · ${s.ref}`) + barra + `<div class="anima">${corpo}</div>`;
+}
+
+function telaParadaFeita(s) {
+  const r = P().sessoes[s.id];
+  return `${cabSessao(s, `${s.ref} · ${fmtData(r.data)}`)}
+  <section class="bloco"><div class="rot">Para conversar</div><p class="conversa">${esc(s.conversa)}</p>${r.conversa ? `<p>${esc(r.conversa)}</p>` : ''}
+    <div class="rot">Para fazer</div><p class="conversa">${esc(s.fazer)}</p>${r.aplicacao ? `<p><b>Meu passo:</b> ${esc(r.aplicacao)}</p>` : ''}
+    ${r.revisao ? `<div class="rot">Como foi · ${fmtData(r.revisao.data)}</div><p>${esc(r.revisao.texto)}</p>` : ''}
+  </section>
+  <section class="folha historia"><div class="rot">${ico('book-open')} A história</div>${s.historia.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+  ${versiculoHTML(s)}
+  ${tempoComDeus(s)}
+  ${J.selosDaSessao(s.id).length ? `<section class="bloco"><div class="rot">Selo desta parada</div><div class="grade-selos">${J.selosDaSessao(s.id).map((id) => selo(id)).join('')}</div></section>` : ''}
+  ${s.personagens.length ? `<section class="bloco"><div class="rot">Cartas desta parada</div><div class="grade-cartas mini">${s.personagens.map((id) => carta(id)).join('')}</div></section>` : ''}
+  <button class="btn sec" data-acao="editar" data-id="${s.id}">Editar minhas anotações</button>`;
+}
 
 function telaSessaoFeita(s) {
   const r = P().sessoes[s.id];
@@ -703,7 +787,7 @@ function telaResultado(res) {
   const total = res.ganhos.reduce((a, [, x]) => a + x, 0);
   return `<div class="resultado">
     <div class="selo"><b>+${total}</b><span>XP</span></div>
-    <h2>${res.desafio ? 'Dia concluído!' : 'Sessão concluída!'}</h2>
+    <h2>${res.desafio ? 'Dia concluído!' : res.parada ? 'Parada concluída!' : 'Sessão concluída!'}</h2>
     <ul class="ganhos">${res.ganhos.map(([t, x]) => `<li><span>${esc(t)}</span><b>+${x}</b></li>`).join('')}</ul>
     ${res.juntos?.length ? `<p class="dica">Também concluíram: ${res.juntos.map(esc).join(', ')}</p>` : ''}
     ${res.abertas ? `<a class="btn grande sec" href="#/cartas">${ico('layers')} Ver no álbum</a>` : res.novosP.length + (res.novosS?.length || 0) ? `<button class="btn grande ouro pacote" data-acao="abrir-cartas">${ico('layers')} Abrir ${[res.novosP.length ? `${res.novosP.length} carta${res.novosP.length > 1 ? 's' : ''}` : '', res.novosS?.length ? `${res.novosS.length} selo${res.novosS.length > 1 ? 's' : ''}` : ''].filter(Boolean).join(' e ')}</button>` : ''}
@@ -803,7 +887,7 @@ function telaConquistar(id) {
   if (!u?.ganhou && J.personagensLiberados(p).has(id)) return telaCarta(id);
   if (!u?.ganhou && !J.cartasAConquistar(p).includes(id)) return telaCartas();
   const [sim, rar] = J.CARTAS[id]; const precisa = J.acertosParaCarta(p);
-  const ses = J.SESSOES.find((s) => s.personagens.includes(id) && J.concluida(p, s.id));
+  const ses = [...J.trilha(p), ...(J.ehInfantil(p) ? J.SESSOES : J.PARADAS)].find((s) => s.personagens.includes(id) && J.concluida(p, s.id));
   const cab = `<header class="topo-sec"><a class="voltar" href="#/cartas">${ico('chevron-left')}</a><h2>Conquistar carta</h2></header>
     <div class="cq-topo r-${rar}"><span class="cq-sombra">${ico(sim)}</span><div><small>${esc(RARIDADE[rar].nome)}</small><b>${esc(c.nome)}</b></div></div>`;
   const reler = ses ? `<a class="btn sec" href="#/sessao/${ses.id}">${ico('book-open')} Reler ${esc(J.refSessao(ses))}</a>` : '';
@@ -834,7 +918,7 @@ function telaConquistar(id) {
 // Bíblia em janela por cima do questionário: abre no trecho da sessão em que o personagem apareceu e deixa
 // navegar pelos capítulos do livro até onde a sessão vai (o que já foi lido).
 function abrirBiblia(sessaoId) {
-  const s = J.SESSOES.find((x) => x.id === sessaoId); if (!s) return;
+  const s = J.sessaoPorId(sessaoId); if (!s) return;
   const livro = LIVROS[s.livro]; const max = s.caps[1];
   let cap = s.caps[0];
   const o = overlay('<div class="biblia-jan"></div>');
@@ -864,10 +948,11 @@ function telaRevisao() {
     <div id="feedback"></div></section>`;
 }
 
+const sessaoBase = (id) => J.sessaoPorId(id)?.sessao || id;
 function marcadoresNo(sessaoId, eu) {
-  const locais = perfis().filter((o) => o.id !== eu.id && (J.proxima(o)?.id || 'fim') === sessaoId)
+  const locais = perfis().filter((o) => o.id !== eu.id && sessaoBase(J.proxima(o)?.id || 'fim') === sessaoId)
     .map((o) => ({ nome: nomePublico(o), avatar: o.avatar, xp: o.xp, familia: true }));
-  const amigos = AMIGOS.filter((a) => a.sessao_atual === sessaoId).map((a) => ({ nome: nomePublico({ apelido: a.nome, avatar: a.avatar }), avatar: a.avatar, xp: a.xp }));
+  const amigos = AMIGOS.filter((a) => sessaoBase(a.sessao_atual) === sessaoId).map((a) => ({ nome: nomePublico({ apelido: a.nome, avatar: a.avatar }), avatar: a.avatar, xp: a.xp }));
   const todos = [...locais, ...amigos];
   if (!todos.length) return '';
   return `<span class="amigos-no">${todos.slice(0, 3).map((a) => `<span class="amigo-pin ${a.familia ? 'fam' : ''}">${avatarHTML(a.avatar, J.itensAte(J.nivel(a.xp).n), 26)}<small>${esc(a.nome)}</small></span>`).join('')}${todos.length > 3 ? `<span class="amigo-mais">+${todos.length - 3}</span>` : ''}</span>`;
@@ -905,10 +990,10 @@ function telaJornada() {
   ${ERAS.filter((era) => era.conteudo && (J.progressoEra(p, era.id).feitas > 0 || (prox && LIVROS[prox.livro].era === era.id))).map((era) => {
     const pe = J.progressoEra(p, era.id);
     const divisor = era.id === 'jesus' ? `<div class="divisor-ac"><span>a.C.</span><b>${ico('star')} Nascimento de Jesus</b><span>d.C.</span></div>` : '';
-    const ss = J.SESSOES.filter((s) => LIVROS[s.livro].era === era.id);
+    const ss = J.trilha(p).filter((s) => LIVROS[s.livro].era === era.id);
     const grupos = [];
     for (const s of ss) {
-      const c = cenaDaSessao(s.id);
+      const c = cenaDaSessao(s.sessao || s.id);
       if (!grupos.length || grupos.at(-1).cena !== c) grupos.push({ cena: c, sessoes: [] });
       grupos.at(-1).sessoes.push(s);
     }
@@ -918,7 +1003,7 @@ function telaJornada() {
       ${grupos.map((g) => {
         const cena = CENAS[g.cena];
         const livroIni = g.sessoes[0].livro;
-        const ehInicioLivro = J.SESSOES.find((x) => x.livro === livroIni).id === g.sessoes[0].id;
+        const ehInicioLivro = J.trilha(p).find((x) => x.livro === livroIni).id === g.sessoes[0].id;
         return `<div class="cena cena-${g.cena}" style="${estiloCena(g.cena)}">${paisagem(g.cena)}
           ${ehInicioLivro ? `<a class="livro-banner" href="#/livro/${livroIni}"><span class="ordem">${LIVROS[livroIni].ordem}</span><b>${esc(LIVROS[livroIni].nome)}</b><small>Introdução ${ico('chevron-right')}</small></a>` : ''}
           <div class="cena-nome">${esc(cena.nome)}<em>${esc(cena.quando)}</em></div>
@@ -932,8 +1017,8 @@ function telaJornada() {
               <a class="no ${st}" ${st === 'bloq' ? '' : `href="#/sessao/${s.id}"`}>
                 ${st === 'atual' && prox?.id === s.id ? `<span class="no-tag">Começar</span><span class="no-circ com-av">${avatarHTML(p.avatar, J.itensAte(J.nivel(p.xp).n), 64)}</span>`
                   : `<span class="no-circ">${st === 'feita' ? ico('check') : st === 'bloq' ? ico('lock-keyhole') : ico('star')}</span>`}
-                <span class="no-lbl">${s.caps[0]}${s.caps[1] !== s.caps[0] ? '–' + s.caps[1] : ''}</span>
-                ${marcadoresNo(s.id, p)}
+                <span class="no-lbl">${rotCaps(s)}</span>
+                ${marcadoresNo(s.sessao || s.id, p)}
               </a></div>`;
           }).join('')}</div></div>`;
       }).join('')}
@@ -1329,7 +1414,7 @@ function render() {
   else window.scrollTo(0, 0);
   const leitor = document.getElementById('leitor');
   if (leitor) carregarLeitor(leitor);
-  if (rota === 'dsessao') carregarTrechos();
+  if (document.querySelector('.leitor.trecho')) carregarTrechos();
   setTimeout(celebrarNivel, 450);
 }
 
@@ -1375,7 +1460,8 @@ document.body.addEventListener('click', (ev) => {
   const id = b.dataset.id || location.hash.split('/')[2];
 
   if (acao === 'ver-xp' && !document.querySelector('.overlay')) { abrirXP(); return; }
-  if (acao === 'f-tipo') { capturarForm(); FORM.tipo = b.dataset.v; render(); }
+  if (acao === 'f-tipo') { capturarForm(); FORM.tipo = b.dataset.v; if (FORM.novo && TRILHA_INFANTIL) FORM.trilha = b.dataset.v === 'crianca' ? 'infantil' : 'adulta'; render(); }
+  if (acao === 'f-trilha') { capturarForm(); FORM.trilha = b.dataset.v; render(); }
   if (acao === 'f-av') { FORM.avatar[b.dataset.k] = Number(b.dataset.v); render(); }
   if (acao === 'f-personagem') { capturarForm(); FORM.avatar = { personagem: b.dataset.v }; render(); }
   if (acao === 'escolher-personagem') folegoDeVida(P().id);
@@ -1383,8 +1469,8 @@ document.body.addEventListener('click', (ev) => {
     const apelido = (document.getElementById('apelido')?.value || '').trim().slice(0, 20);
     if (!apelido) { toast('Dê um apelido ao viajante'); return; }
     const editado = new Date().toISOString();
-    if (b.dataset.id) { Object.assign(RAIZ.perfis[b.dataset.id], { apelido, tipo: FORM.tipo, avatar: FORM.avatar, editado }); delete RAIZ.perfis[b.dataset.id].revisarApelido; }
-    else { const np = { ...store.novoPerfil(apelido, FORM.tipo, FORM.avatar), editado }; RAIZ.perfis[np.id] = np; RAIZ.ativo = np.id; }
+    if (b.dataset.id) { Object.assign(RAIZ.perfis[b.dataset.id], { apelido, tipo: FORM.tipo, trilha: FORM.trilha, avatar: FORM.avatar, editado }); delete RAIZ.perfis[b.dataset.id].revisarApelido; }
+    else { const np = { ...store.novoPerfil(apelido, FORM.tipo, FORM.avatar), trilha: FORM.trilha, editado }; RAIZ.perfis[np.id] = np; RAIZ.ativo = np.id; }
     salvar(); FORM = null; ir(b.dataset.id ? '#/perfil' : (convitePendente() ? '#/entrar' : '#/hoje'));
   }
   if (acao === 'apagar-nuvem') {
@@ -1454,7 +1540,7 @@ Se o link não abrir no app, abra A Jornada, vá em Grupos e cole este convite e
 
   if (acao === 'passo') { capturar(id); passoAtual[id] = Number(b.dataset.passo); render(); }
   if (acao === 'junto') { const r = rascunho(id); const pid = b.dataset.p; r.juntos = r.juntos.includes(pid) ? r.juntos.filter((x) => x !== pid) : [...r.juntos, pid]; b.classList.toggle('on'); }
-  if (acao === 'editar') { EDITANDO[id] = true; passoAtual[id] = 2; render(); }
+  if (acao === 'editar') { EDITANDO[id] = true; passoAtual[id] = J.sessaoPorId(id)?.infantil ? 3 : 2; render(); }
 
   if (acao === 'concluir') {
     const r = capturar(id); const s = J.sessaoPorId(id); const p = P();
@@ -1463,10 +1549,12 @@ Se o link não abrir no app, abra A Jornada, vá em Grupos e cole este convite e
     ultimoResultado = J.concluirSessao(p, s, dados);
     const juntos = [];
     for (const pid of r.juntos || []) {
-      const o = RAIZ.perfis[pid];
-      if (o && !J.concluida(o, id)) { J.concluirSessao(o, s, { entendi: dados.entendi, aplicacao: dados.aplicacao, conversa: dados.conversa, familia: true }); juntos.push(nomePublico(o)); }
+      const o = RAIZ.perfis[pid]; if (!o) continue;
+      // Sessão adulta com criança da trilha infantil: ela conclui a parada que acompanha esta sessão.
+      const so = !s.infantil && J.ehInfantil(o) ? J.paradaDaSessao(s.id) : s;
+      if (so && !J.concluida(o, so.id)) { J.concluirSessao(o, so, { entendi: so === s ? dados.entendi : '', aplicacao: dados.aplicacao, conversa: dados.conversa, familia: true }); juntos.push(nomePublico(o)); }
     }
-    ultimoResultado.juntos = juntos;
+    ultimoResultado.juntos = juntos; ultimoResultado.parada = !!s.infantil;
     salvar(); delete RASC[id]; passoAtual = {};
     ir('#/resultado');
     confete(40);

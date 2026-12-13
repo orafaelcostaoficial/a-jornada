@@ -891,3 +891,11 @@ body.tema-natal { background: linear-gradient(#f6ece6, #f3efe6 420px); }
 .oracao .ico { color: #8a5cb8; width: 24px; height: 24px; flex: none; margin-top: 2px; }
 .oracao p { margin: 4px 0 0; font-family: var(--display); font-size: 1.04rem; line-height: 1.5; }
 .fazer .pergunta { font-size: 1.12rem; }
+
+/* v66: trilha infantil */
+.versiculo { display: flex; gap: 12px; background: color-mix(in srgb, var(--ouro, #d29a2c) 14%, var(--sup)); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.versiculo .ico { color: var(--ouro-esc, #a87414); width: 24px; height: 24px; flex: none; margin-top: 2px; }
+.versiculo p { margin: 4px 0 2px; font-family: var(--display); font-size: 1.12rem; line-height: 1.45; }
+.versiculo small { color: var(--tx-2); font-size: .78rem; }
+.folha.historia p { font-size: 1.08rem; line-height: 1.6; }
+.kids b em { font-style: normal; font-weight: 600; font-size: .74rem; color: var(--tx-2); margin-left: 4px; }

@@ -5,6 +5,7 @@ import * as E2 from '../data/era-moises.js';
 import * as E3 from '../data/era-juizes.js';
 import * as E4 from '../data/era-reino-unido.js';
 import { DESAFIOS } from '../data/desafios.js';
+import { PARADAS as K1 } from '../data/infantil-principio.js';
 import { QUIZ_CARTAS as QC1 } from '../data/quiz-cartas-principio.js';
 import { QUIZ_CARTAS as QC2 } from '../data/quiz-cartas-moises.js';
 import { QUIZ_CARTAS as QC3 } from '../data/quiz-cartas-juizes.js';
@@ -23,7 +24,21 @@ export const CRIANCAS_FAZER = { ...(E1.CRIANCAS_FAZER || {}), ...(E2.CRIANCAS_FA
 export const SELOS = { ...E1.SELOS, ...E2.SELOS, ...E3.SELOS, ...E4.SELOS };
 // Banco de perguntas das cartas: { personagem: [{ q, op, a, ref }] }. Ver "Cartas por questionário" abaixo.
 export const QUIZ_CARTAS = { ...QC1, ...QC2, ...QC3, ...QC4 };
-export const selosDaSessao = (id) => Object.keys(SELOS).filter((k) => SELOS[k].sessao === id);
+export const selosDaSessao = (id) => { const s = sessaoPorId(id); const sid = s?.sessao || id; return Object.keys(SELOS).filter((k) => SELOS[k].sessao === sid); };
+
+// ─── Trilha infantil (v66) ───
+// Paradas próprias para crianças de 8 a 13 anos, ligadas a uma sessão adulta (campo `sessao`), de onde vêm o
+// cenário, o marco, os selos e o lugar no mapa. O perfil escolhe a trilha (perfil.trilha = 'infantil').
+// O progresso fica no mesmo e.sessoes, com ids 'k-…', então trocar de trilha não apaga nada.
+export const PARADAS = [...K1].map((k) => {
+  const s = SESSOES.find((x) => x.id === k.sessao);
+  const caps = k.trechos.map((t) => t[1]);
+  return { ...k, infantil: true, caps: [Math.min(...caps), Math.max(...caps)], marco: s?.marco, cenario: s?.cenario, quiz: [] };
+});
+export const ehInfantil = (e) => e?.trilha === 'infantil';
+export const trilha = (e) => (ehInfantil(e) ? PARADAS : SESSOES);
+export const paradaDaSessao = (sid) => PARADAS.find((k) => k.sessao === sid) || null;
+export const baseDaSessao = (s) => s?.sessao || s?.id;
 
 export const XP = { sessao: 10, aplicacao: 4, revisao: 8, acerto: 3, carta: 5, livro: 40, era: 100, semana: 25 };
 
@@ -33,11 +48,18 @@ export const FAIXAS_SEMANA = [
   { dias: 6, xp: 15, nome: '6 dias na semana' },
   { dias: 7, xp: 30, nome: 'Semana fechada' },
 ];
+// Trilha infantil: a meta é de 2 paradas na semana (dias diferentes); um 3º dia dá um bônus a mais.
+export const FAIXAS_INFANTIL = [
+  { dias: 2, xp: 25, nome: 'Meta da semana' },
+  { dias: 3, xp: 15, nome: '3 dias na semana' },
+];
+export const faixasSemana = (e) => (ehInfantil(e) ? FAIXAS_INFANTIL : FAIXAS_SEMANA);
+export const metaSemana = (e) => faixasSemana(e)[0].dias;
 // Sequências: semanas seguidas batendo a meta (5+) e semanas fechadas (7/7) seguidas.
 export const SEQ = { meta: { porSemana: 10, teto: 50 }, fechada: { porSemana: 20, teto: 80 } };
 
 const chaveFaixa = (seg, dias) => `semana-${seg}-${dias}`;
-export const bateuFaixa = (e, seg, dias) => !!e.conquistas[chaveFaixa(seg, dias)] || (dias === 5 && !!e.conquistas[`semana-${seg}`]);
+export const bateuFaixa = (e, seg, dias) => !!e.conquistas[chaveFaixa(seg, dias)] || (dias === 5 && !ehInfantil(e) && !!e.conquistas[`semana-${seg}`]);
 
 // Quantas semanas seguidas (terminando em `seg`, inclusive) bateram a faixa.
 export function sequencia(e, seg, dias) {
@@ -48,11 +70,12 @@ export function sequencia(e, seg, dias) {
 
 function bonusSemana(e) {
   const sem = semanaAtual(e); const seg = sem.dias[0]; const out = [];
-  for (const f of FAIXAS_SEMANA) {
+  const meta = metaSemana(e);
+  for (const f of faixasSemana(e)) {
     if (sem.feitos < f.dias || bateuFaixa(e, seg, f.dias)) continue;
     e.conquistas[chaveFaixa(seg, f.dias)] = hoje();
     out.push([f.nome, f.xp, chaveFaixa(seg, f.dias)]);
-    const tipo = f.dias === 5 ? 'meta' : f.dias === 7 ? 'fechada' : null;
+    const tipo = f.dias === meta ? 'meta' : f.dias === 7 ? 'fechada' : null;
     if (tipo) {
       const n = sequencia(e, seg, f.dias);
       if (n >= 2) {
@@ -80,18 +103,19 @@ export const META_SEMANA = 5;
 export const DIAS_PARA_REVISAR_APLICACAO = 3;
 const INTERVALOS = [0, 1, 3, 7, 14, 30]; // dias por caixa (Leitner)
 
-export const sessaoPorId = (id) => SESSOES.find((s) => s.id === id);
+export const sessaoPorId = (id) => SESSOES.find((s) => s.id === id) || PARADAS?.find((s) => s.id === id);
 export const qid = (s, i) => `${s.id}#${i}`;
 
 export const refSessao = (s) => {
+  if (s.ref) return s.ref;
   const l = LIVROS[s.livro];
   const [a, b] = s.caps;
   return a === b ? `${l.nome} ${a}` : `${l.nome} ${a}–${b}`;
 };
 
 export const concluida = (e, id) => !!e.sessoes[id]?.data;
-export const concluidas = (e) => SESSOES.filter((s) => concluida(e, s.id));
-export const proxima = (e) => SESSOES.find((s) => !concluida(e, s.id)) || null;
+export const concluidas = (e) => trilha(e).filter((s) => concluida(e, s.id));
+export const proxima = (e) => trilha(e).find((s) => !concluida(e, s.id)) || null;
 export const liberada = (e, s) => concluida(e, s.id) || proxima(e)?.id === s.id;
 
 // ─── Cartas por questionário ───
@@ -116,6 +140,7 @@ export function migrarCartas(e) {
 // Canal de teste: conclui as sessões até a última carta que já tem imagem e entrega essas cartas,
 // para o Rafael conferir cada imagem nova no app sem precisar jogar até lá. Nunca roda no oficial.
 export function avancarTeste(e, ids) {
+  if (ehInfantil(e)) return false; // a trilha infantil é conferida jogando
   let ultima = -1;
   for (const id of ids) { const i = SESSOES.findIndex((s) => s.personagens.includes(id)); if (i > ultima) ultima = i; }
   let mudou = false;
@@ -153,7 +178,7 @@ export const cartasAConquistar = (e) => {
 };
 // Personagens já apresentados que esperam a vez (na ordem em que vão sair).
 export const cartasNaFila = (e) => { const lib = personagensLiberados(e); const aq = new Set(cartasAConquistar(e)); return fila(e).espera.filter((id) => !lib.has(id) && !aq.has(id)); };
-export const acertosParaCarta = (e) => (e.tipo === 'crianca' ? 2 : 3);
+export const acertosParaCarta = (e) => (e.tipo === 'crianca' || ehInfantil(e) ? 2 : 3);
 export function estadoCarta(e, id) {
   const st = e.cartaQuiz?.[id] || {};
   return { tentativas: st.tentativas || 0, restantes: TENTATIVAS_CARTA - (st.tentativas || 0), volta: st.volta && st.volta > hoje() ? st.volta : null, emCurso: !!st.atual };
@@ -209,7 +234,8 @@ function fecharTentativa(e, id, st, certo, ref) {
 }
 
 export function selosLiberados(e) {
-  return new Set(Object.keys(SELOS).filter((k) => concluida(e, SELOS[k].sessao)));
+  const feitas = new Set(concluidas(e).map(baseDaSessao));
+  return new Set(Object.keys(SELOS).filter((k) => feitas.has(SELOS[k].sessao)));
 }
 
 export function marcosLiberados(e) {
@@ -217,16 +243,17 @@ export function marcosLiberados(e) {
 }
 
 export function progressoLivro(e, livroId) {
-  const lista = SESSOES.filter((s) => s.livro === livroId);
+  const lista = trilha(e).filter((s) => s.livro === livroId);
   const feitas = lista.filter((s) => concluida(e, s.id)).length;
   return { feitas, total: lista.length, completo: lista.length > 0 && feitas === lista.length };
 }
 
 export function progressoEra(e, eraId) {
   const era = ERAS.find((x) => x.id === eraId);
-  const lista = SESSOES.filter((s) => LIVROS[s.livro].era === eraId);
+  const lista = trilha(e).filter((s) => LIVROS[s.livro].era === eraId);
   const feitas = lista.filter((s) => concluida(e, s.id)).length;
-  return { feitas, total: lista.length, completo: !!era.conteudo && lista.length > 0 && feitas === lista.length };
+  const escrita = ehInfantil(e) ? PARADAS.some((k) => LIVROS[k.livro].era === eraId) : !!era.conteudo;
+  return { feitas, total: lista.length, completo: escrita && lista.length > 0 && feitas === lista.length };
 }
 
 // Curva de jogo: fácil no começo, pesada depois.
@@ -251,7 +278,7 @@ export function semanaAtual(e) {
 
 export function aplicacoesParaRevisar(e) {
   const h = hoje();
-  return SESSOES.filter((s) => {
+  return trilha(e).filter((s) => {
     const r = e.sessoes[s.id];
     return r?.aplicacao?.trim() && !r.revisao && diasEntre(r.data, h) >= DIAS_PARA_REVISAR_APLICACAO;
   });
@@ -260,8 +287,8 @@ export function aplicacoesParaRevisar(e) {
 export function quizPendente(e) {
   const h = hoje();
   const lista = [];
-  for (const s of SESSOES) {
-    s.quiz.forEach((q, i) => {
+  for (const s of trilha(e)) {
+    (s.quiz || []).forEach((q, i) => {
       const st = e.quiz[qid(s, i)];
       if (st && st.proxima <= h) lista.push({ s, q, id: qid(s, i) });
     });
@@ -277,7 +304,7 @@ function ganhar(e, tipo, xp, ref) {
 // Ritmo (decidido em 22/11/2026, v57): as 2 primeiras sessões do dia valem XP cheio; as seguintes, cada vez menos
 // (½, depois ¼), nunca zero. Quem maratona continua avançando e ganhando cartas; o ranking premia constância.
 export const FATOR_DIA = [1, 1, 0.5, 0.25];
-export const sessoesHoje = (e) => SESSOES.filter((s) => e.sessoes[s.id]?.data === hoje() && !e.sessoes[s.id]?.teste).length;
+export const sessoesHoje = (e) => [...SESSOES, ...PARADAS].filter((s) => e.sessoes[s.id]?.data === hoje() && !e.sessoes[s.id]?.teste).length;
 export const fatorProxima = (e) => FATOR_DIA[Math.min(sessoesHoje(e), FATOR_DIA.length - 1)];
 export const xpRitmo = (base, fator) => Math.max(1, Math.round(base * fator));
 const ORDINAL = ['', '1ª', '2ª', '3ª', '4ª'];
@@ -292,7 +319,7 @@ export function concluirSessao(e, s, dados) {
   e.sessoes[s.id] = { data: hoje(), revisao: null, ...dados };
   const xs = xpRitmo(XP.sessao, fator); const xa = xpRitmo(XP.aplicacao, fator);
   const sufixo = n > 1 ? ` (${ORDINAL[n] || `${n}ª`} de hoje)` : '';
-  ganhar(e, 'sessao', xs, s.id); ganhos.push([`Sessão concluída${sufixo}`, xs]);
+  ganhar(e, 'sessao', xs, s.id); ganhos.push([`${s.infantil ? 'Parada' : 'Sessão'} concluída${sufixo}`, xs]);
   if (dados.aplicacao) { ganhar(e, 'bonus', xa, s.id); ganhos.push(['Aplicação escrita', xa]); }
   for (const g of bonusSemana(e)) { ganhar(e, 'bonus', g[1], g[2]); ganhos.push([g[0], g[1]]); }
   if (progressoLivro(e, s.livro).completo) {
@@ -358,7 +385,7 @@ export const CONQUISTAS = [
   { id: 'primeira', grupo: 'ritmo', nivel: 'bronze', icone: 'footprints', nome: 'Primeiro passo', desc: 'Concluir a primeira sessão', ok: (e) => concluidas(e).length >= 1 },
   { id: 'cinco', grupo: 'ritmo', nivel: 'prata', icone: 'footprints', nome: 'Pegando o ritmo', desc: 'Concluir 5 sessões', ok: (e) => concluidas(e).length >= 5 },
   { id: 'quinze', grupo: 'ritmo', nivel: 'ouro', icone: 'footprints', nome: 'Caminhante', desc: 'Concluir 15 sessões', ok: (e) => concluidas(e).length >= 15 },
-  { id: 'semana', grupo: 'ritmo', nivel: 'prata', icone: 'target', nome: 'Semana firme', desc: `Estudar ${META_SEMANA} dias numa mesma semana`, ok: (e) => semanaAtual(e).feitos >= META_SEMANA },
+  { id: 'semana', grupo: 'ritmo', nivel: 'prata', icone: 'target', nome: 'Semana firme', desc: `Bater a meta de dias numa mesma semana (${META_SEMANA} dias; ${FAIXAS_INFANTIL[0].dias} na trilha infantil)`, ok: (e) => semanaAtual(e).feitos >= metaSemana(e) },
   { id: 'pers10', grupo: 'colecao', nivel: 'prata', icone: 'users-round', nome: 'Rostos conhecidos', desc: 'Desbloquear 10 personagens', ok: (e) => personagensLiberados(e).size >= 10 },
   { id: 'pers25', grupo: 'colecao', nivel: 'ouro', icone: 'users-round', nome: 'Árvore da família', desc: 'Desbloquear 25 personagens', ok: (e) => personagensLiberados(e).size >= 25 },
   { id: 'selos6', grupo: 'colecao', nivel: 'prata', icone: 'stamp', nome: 'Guardador de selos', desc: 'Reunir 6 Selos da Palavra', ok: (e) => selosLiberados(e).size >= 6 },

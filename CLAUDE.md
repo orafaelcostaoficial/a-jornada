@@ -80,6 +80,11 @@ Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, m
   + 1 da fila (o mais antigo); os outros novos vão para a fila; sessão sem personagem novo solta 1 da fila; a fila não aparece para o usuário (`fila()` em `jogo.js`, calculado das sessões concluídas).
   No questionário, "Abrir a Bíblia para pesquisar" abre o texto da sessão por cima (`abrirBiblia`). A sincronização não
   redesenha telas de quiz (`sessao`, `conquistar`, `revisao`, `dsessao`) nem com janela aberta: era o que fazia a tela piscar.
+- **Trilha infantil (v66, só no canal de teste):** `data/infantil-principio.js` (`PARADAS`, ids `k-<livro>-<n>`), uma parada por
+  sessão adulta escolhida (`sessao`), com `trechos` da NBV ([livro, cap, v1, v2]) em vez do capítulo inteiro. Perfil com `trilha: 'infantil'`
+  usa `J.trilha(e)` (PARADAS) em proxima/concluidas/progresso; meta da semana 2 dias. Escrever novas paradas com a skill
+  `jornada-escrita` (voz para 8 a 13 anos), validar versículos contra a NBV e conferir com `validar_refs`. Liberada no app por
+  `TRILHA_INFANTIL` (app.js), hoje igual a `CANAL_TESTE`.
 - Mapa estilo Duolingo com cenários por trecho (`js/cenario.js`) e amigos/família no ponto onde estão.
 - Selos da Palavra (`SELOS` na era): objetos/palavras-chave ganhos na sessão em que aparecem; Álbum tem abas Pessoas/Selos.
 - Desafios sazonais (`data/desafios.js`): ciclo de 5 anos por época (`serie` + `ciclo`), trilha escolhida pelo ano do
