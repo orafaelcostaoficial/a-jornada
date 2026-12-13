@@ -8,7 +8,7 @@ const ARQUIVOS = [
   './', './index.html', './versao.js', './css/estilo.css', './manifest.webmanifest',
   './js/app.js', './js/jogo.js', './js/store.js', './js/icones.js', './js/avatar.js',
   './js/tema.js', './js/config.js', './js/nuvem.js', './js/cenario.js', './vendor/supabase.js',
-  './data/biblia/blivre/1.json', './data/biblia/blivre/18.json', './data/biblia/blivre/2.json', './data/biblia/blivre/3.json', './data/biblia/blivre/4.json', './data/biblia/blivre/5.json',
+  './data/biblia/onbv/1.json', './data/biblia/onbv/18.json', './data/biblia/onbv/2.json', './data/biblia/onbv/3.json', './data/biblia/onbv/4.json', './data/biblia/onbv/5.json',
   './fonts/fraunces-latin-500-normal.woff2', './fonts/fraunces-latin-600-normal.woff2', './fonts/fraunces-latin-700-normal.woff2',
   './fonts/nunito-latin-400-normal.woff2', './fonts/nunito-latin-600-normal.woff2', './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2',
   './data/plano.js', './data/era-principio.js', './data/era-moises.js', './data/era-juizes.js', './data/era-reino-unido.js', './data/quiz-cartas-principio.js', './data/quiz-cartas-moises.js', './data/quiz-cartas-juizes.js', './data/quiz-cartas-reino-unido.js', './data/desafios.js', './data/imagens.js', './data/avatares.js',

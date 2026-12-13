@@ -27,12 +27,12 @@ O canal de teste usa dados locais separados (`ajornada.teste.v2`) e não sincron
 (a não ser com `?nuvem=1`), para nunca bagunçar os dados reais da família.
 
 ## Método
-Uma sessão por dia: Antes de ler (cenário, gancho, repare) → Leitura (Bíblia Livre dentro do app,
+Uma sessão por dia: Antes de ler (cenário, gancho, repare) → Leitura (Nova Bíblia Viva dentro do app,
 NAA no site da SBB) → Entendi (por trás do texto + o que entendi) → Viver (conversa, para fazer, tempo com Deus).
 O "para fazer" volta em 3 dias ("como foi?"), mostrando a pergunta, a resposta e o passo combinado.
 **Todo texto de sessão segue a skill `jornada-escrita`** (campos `gancho`, `repare`, `portras`, `conversa`, `fazer`,
 `oracao`). Sessões ainda sem `gancho` usam o formato antigo (`contexto`, `notas`, `pergunta`) e continuam funcionando.
-Desde a v62: as eras 1 a 3 inteiras (78 sessões) estão no formato novo. Desde a v63: era 4, O Reino Unido (67 sessões, `data/era-reino-unido.js` + `quiz-cartas-reino-unido.js`), já nasce no formato novo; ids de sessão com o id do livro (`1sm-01`, `sl-25`), e `cenaDaSessao` separa pelo hífen. Os livros da era 4 ainda estão sem `slug` da NAA (botão da NAA não aparece) até conferir no site. Validar referências com `node` lendo `data/biblia/blivre` (todas as refs de `repare`, `portras`, `conversa` e `fazer` devem existir).
+Desde a v62: as eras 1 a 3 inteiras (78 sessões) estão no formato novo. Desde a v63: era 4, O Reino Unido (67 sessões, `data/era-reino-unido.js` + `quiz-cartas-reino-unido.js`), já nasce no formato novo; ids de sessão com o id do livro (`1sm-01`, `sl-25`), e `cenaDaSessao` separa pelo hífen. Os livros da era 4 ainda estão sem `slug` da NAA (botão da NAA não aparece) até conferir no site. Validar referências com `node ferramentas/validar_refs.mjs data data/biblia/onbv` (todas as refs citadas em `data/*.js` devem existir).
 Revisão em quiz com repetição espaçada (Leitner). Meta semanal 5 de 7 dias (sem streak que zera).
 
 ## Regras de conteúdo — inegociáveis
@@ -40,8 +40,10 @@ Revisão em quiz com repetição espaçada (Leitner). Meta semanal 5 de 7 dias (
 - Tradição/estudiosos (não o texto) são marcados como tal. Datas não informadas não são inventadas.
 - Não pressupor que a pessoa tenha Bíblia de Estudo (nem todos têm). NAA e Bíblia de Estudo NAA têm direitos da SBB: **nunca copiar** para o app. Conteúdo é paráfrase própria.
   NAA abre em `https://www.bibliaonline.com.br/naa/{slug}/{cap}` — conferir o slug no site antes (Jó=`jó`, João=`jo`).
-- Texto dentro do app: Bíblia Livre (BLIVRE), CC BY 4.0 BR, em `data/biblia/blivre/<n>.json` (n = ordem canônica,
-  formato `{cap: {verso: texto}}`). O crédito aparece no leitor — manter sempre.
+- Texto dentro do app (v64): Open Nova Bíblia Viva (Biblica, ONBV), **CC BY-SA 4.0**, em `data/biblia/onbv/<n>.json`
+  (n = ordem canônica, formato `{cap: {verso: texto}}`; chave `"0"` = título do salmo). Crédito + link da licença aparecem
+  no leitor — manter sempre; alterações descritas em `data/biblia/onbv/LEIA-ME.md`. É paráfrase: perguntas de quiz devem
+  usar fatos que aparecem na redação dela. A Bíblia Livre (até a v63) ficou em `data/biblia/blivre/`, fora do app.
 
 ## Tamanho das sessões (decidido: opção C)
 Meta: a Bíblia inteira em ~260 sessões = 1 ano no ritmo da meta (5 dias/semana); 7/sem ≈ 9 meses; 2–3/sem ≈ 2 anos.

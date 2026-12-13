@@ -17,7 +17,7 @@ As decisões de produto e o desenho das funções ficam no `PLANO.md`. As regras
   - **Era 1, Princípio e Patriarcas:** Gênesis e Jó, 35 sessões.
   - **Era 2, Moisés:** Êxodo a Deuteronômio, 32 sessões.
   - **Era 3, Josué e Juízes:** Josué, Juízes e Rute, 11 sessões (v35, **só no teste** até o "pode publicar"). 20 cartas e 11 selos novos, ainda sem imagem; prompts já em `PROMPTS-CARTAS.md` e `PROMPTS-SELOS.md`.
-  - Leitura na Bíblia Livre dentro do app.
+  - Leitura na Nova Bíblia Viva dentro do app (v64; até a v63, Bíblia Livre).
 - **Método:** Contexto → Leitura → O que entendi → Aplicação, com o "como foi?" voltando em 3 dias. Revisão em quiz (Leitner). Meta semanal de 5 dias.
 - **Personagem:**
   - Pó da terra (nível 0) e fôlego de vida na 1ª sessão.
@@ -59,6 +59,8 @@ As decisões de produto e o desenho das funções ficam no `PLANO.md`. As regras
 
 ## 2. Pendente agora (pequeno)
 
+0. **Leitura na Nova Bíblia Viva (v64, na `teste`, 13/12/2026).** O Rafael achou a Bíblia Livre arcaica e pediu a troca (NAA não dá: o app é público). Texto da Biblica® Open Nova Bíblia Viva 2007 (CC BY-SA 4.0), da publicação oficial na Digital Bible Library (USX, revisão 15/05/2025), convertido por `ferramentas/onbv_usx_para_json.py` para `data/biblia/onbv/` (66 livros, 31.105 versículos, 116 títulos de salmo na chave "0"). 4.395 referências conferidas (`ferramentas/validar_refs.mjs`), nenhuma faltando; a NBV tem 5 versículos que a Bíblia Livre não tinha (Jz 5:32, 1Sm 20:43, Mc 5:19, Lc 14:5, 3Jo 1:15). Créditos com atribuição, link da licença e aviso da conversão; `data/biblia/onbv/LEIA-ME.md`.
+   - **Falta:** decisão do Rafael sobre ~16 perguntas de quiz/cartas que dependem de detalhes da Bíblia Livre que a NBV não traz (ex.: sete tranças, navalha, mil e cem siclos, anel/manto/bordão); "pode publicar".
 0. **Era 4, O Reino Unido (v63, na `teste`, 26/11/2026).** 67 sessões no formato novo: 1Sm (9), 2Sm (7), 1Cr (4), Salmos (30; de 5 em 5 até o 115, depois 116–118, o 119 sozinho, 120–127, 128–134, 135–139, 140–144, 145–150), 1Rs (6), Ct (1), Pv (8), Ec (2). 27 cartas com banco de 179 perguntas (respostas em posições variadas: as opções não são embaralhadas no app), 20 selos, 8 marcos, 11 cenas novas no mapa, introdução dos 8 livros. Prompts das cartas e selos gerados (`PROMPTS-CARTAS.md`, `PROMPTS-SELOS.md`), ainda sem imagem. 2.590 referências conferidas contra a Bíblia Livre.
    - **Falta:** "pode publicar"; conferir no site da SBB os slugs da NAA de 1sm, 2sm, 1cr, sl, 1rs, ct, pv, ec (por enquanto o botão da NAA não aparece nesses livros); subir os prompts novos para `02_Prompts` no Drive.
 0. **Novo jeito de escrever as sessões (v62, publicada no oficial em 25/11/2026).** O Rafael achou o tom mecânico (contexto que contava o final, notas que repetiam o versículo, pergunta pulando direto para a vida) e a tela do "como foi?" sem a pergunta. Criada a skill **`jornada-escrita`** (gancho, repare, por trás do texto com selos 📖🔗🔎🗺️ e fonte comprovada, conversa, para fazer com ação de verdade e atitudes bíblicas, tempo com Deus com oração). Regras dele: nada de opinião de estudiosos nem "leitura possível"; fora da Bíblia, só fato com fonte; jejum de criança é sempre de algo, nunca de comida. Gn 1–11 (gn-01 a gn-06) reescritos; passos agora "Antes de ler → Leitura → Entendi → Viver"; o "como foi?" mostra o desafio, a pergunta, a resposta e o passo (registros antigos mostram a pergunta antiga).
