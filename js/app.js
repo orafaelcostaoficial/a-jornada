@@ -435,7 +435,7 @@ function folegoDeVida(perfilId, depois) {
 
 let FORM = null;
 // v66: a trilha infantil só aparece no canal de teste até o Rafael liberar no app oficial.
-const TRILHA_INFANTIL = CANAL_TESTE;
+const TRILHA_INFANTIL = true;
 
 function telaHoje() {
   const p = P(); const nv = J.nivel(p.xp);
