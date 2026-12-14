@@ -2,7 +2,9 @@
 // Para crescer (login, sincronização), troque só este arquivo mantendo a interface:
 // carregar(), salvar(raiz), exportar(raiz), importar(texto).
 //
-// Raiz: { v: 2, ativo: <idPerfil>, perfis: { [id]: Perfil } }
+// Raiz: { v: 2, ativo: <idPerfil>, perfis: { [id]: Perfil }, meus: [ids] }
+// meus (v70): viajantes que ESTE celular usa (fica só no aparelho, não vai para a nuvem). Os outros perfis da casa
+// aparecem (família, ranking), mas só os pais liberam usá-los aqui (PIN dos pais: perfil adulto com `pin`).
 // Perfil: { id, apelido, tipo: 'adulto'|'crianca', avatar: {pele, cabelo, manto}, ...progresso }
 // (v58: o perfil tem só o apelido; o antigo `nome` é migrado por normalizarPerfil.)
 
@@ -39,13 +41,15 @@ export function raizVazia() {
 // Dá ids novos aos perfis deste aparelho. Usado ao entrar numa família: os ids antigos podem
 // já estar no banco ligados a outra família, e reaproveitá-los faria a sincronização falhar.
 export function renovarIds(raiz) {
-  const perfis = {}; let ativo = null;
+  const perfis = {}; let ativo = null; const mapa = {};
   for (const [idVelho, p] of Object.entries(raiz.perfis || {})) {
     const id = novoPerfil('').id + Object.keys(perfis).length;
-    perfis[id] = { ...p, id };
+    perfis[id] = { ...p, id }; mapa[idVelho] = id;
     if (raiz.ativo === idVelho) ativo = id;
   }
-  return { ...raiz, perfis, ativo: ativo || Object.keys(perfis)[0] || null, removidos: [] };
+  const r = { ...raiz, perfis, ativo: ativo || Object.keys(perfis)[0] || null, removidos: [] };
+  if (Array.isArray(raiz.meus)) r.meus = raiz.meus.map((x) => mapa[x]).filter(Boolean);
+  return r;
 }
 
 // v58: o perfil tem um campo só, o apelido. O nome antigo vira apelido (quando não havia apelido)

@@ -15,9 +15,96 @@ const NOME_APP = 'A Jornada';
 const VERSAO_APP = self.VERSAO_APP || '?'; // vem de versao.js (mesmo número do sw.js)
 let RAIZ = store.carregar();
 const P = () => RAIZ.perfis[RAIZ.ativo];
+const perfis = () => Object.values(RAIZ.perfis);
+
+// ─── Viajantes deste celular (v70) ───
+// Cada celular vê a casa inteira (família, mapa, ranking), mas só USA os viajantes dele: RAIZ.meus, que fica só no
+// aparelho. Usar outro viajante, adicionar ou remover é com os pais: PIN dos pais (perfil adulto com `pin`, sincronizado).
+// Atualização: o celular fica com o viajante que estava ativo. Sem PIN na casa, só um celular de adulto libera.
+const meus = () => (RAIZ.meus || []).filter((id) => RAIZ.perfis[id]);
+const ehMeu = (id) => meus().includes(id);
+function garantirMeus() {
+  let mudou = false;
+  if (!Array.isArray(RAIZ.meus)) { RAIZ.meus = RAIZ.ativo && RAIZ.perfis[RAIZ.ativo] ? [RAIZ.ativo] : []; mudou = true; }
+  const m = meus();
+  if (m.length !== RAIZ.meus.length) { RAIZ.meus = m; mudou = true; }
+  if (m.length && !m.includes(RAIZ.ativo)) { RAIZ.ativo = m[0]; mudou = true; }
+  if (!m.length && RAIZ.ativo) { RAIZ.ativo = null; mudou = true; } // perfil deste celular sumiu: "Quem usa este celular?"
+  return mudou;
+}
+if (garantirMeus()) store.salvar(RAIZ);
+const temPin = () => perfis().some((o) => o.tipo === 'adulto' && o.pin?.hash);
+async function hashPin(sal, pin) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${sal}:${pin}`));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function pinConfere(pin) {
+  for (const o of perfis()) if (o.tipo === 'adulto' && o.pin?.hash && await hashPin(o.pin.sal, pin) === o.pin.hash) return true;
+  return false;
+}
+// Passo que só os pais liberam. Com PIN na casa: pede o PIN. Sem PIN: só um celular que usa um viajante adulto.
+function comPais(oQue, aoLiberar) {
+  if (!temPin()) {
+    if (meus().some((id) => RAIZ.perfis[id].tipo === 'adulto')) { aoLiberar(); return; }
+    overlay(`<div class="confirma"><p><b>Só os pais liberam isso.</b></p>
+      <p class="dica">Um adulto da casa precisa criar o PIN dos pais no celular dele (Perfil → PIN dos pais). Depois é só digitar o PIN aqui.</p>
+      <button class="btn grande" data-fechar>Entendi</button></div>`);
+    return;
+  }
+  const o = overlay(`<div class="confirma pin-pais"><p><b>PIN dos pais</b></p><p class="dica">${oQue}</p>
+    <input id="pin-pais" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="PIN">
+    <p class="dica erro-pin" hidden>PIN errado. Tente de novo.</p>
+    <button class="btn grande" data-pin-ok>Liberar</button><button class="btn" data-fechar>Cancelar</button></div>`);
+  const campo = o.querySelector('#pin-pais'); setTimeout(() => campo.focus(), 300);
+  const tentar = async () => {
+    if (await pinConfere(campo.value.trim())) { o.remove(); aoLiberar(); }
+    else { o.querySelector('.erro-pin').hidden = false; campo.value = ''; campo.focus(); }
+  };
+  o.querySelector('[data-pin-ok]').addEventListener('click', tentar);
+  campo.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') tentar(); });
+}
+function criarPin() {
+  const p = P(); if (!p || p.tipo !== 'adulto') return;
+  const o = overlay(`<div class="confirma pin-pais"><p><b>${p.pin ? 'Trocar o' : 'Criar o'} PIN dos pais</b></p>
+    <p class="dica">De 4 a 6 números. Vale em todos os celulares da casa: com ele os pais trocam o viajante de um celular e adicionam ou removem viajantes. Guarde só com os adultos.</p>
+    <input id="pin-novo" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Novo PIN">
+    <input id="pin-conf" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Repita o PIN">
+    <p class="dica erro-pin" hidden></p>
+    <button class="btn grande" data-pin-salvar>Salvar PIN</button><button class="btn" data-fechar>Cancelar</button></div>`);
+  setTimeout(() => o.querySelector('#pin-novo').focus(), 300);
+  o.querySelector('[data-pin-salvar]').addEventListener('click', async () => {
+    const a = o.querySelector('#pin-novo').value.trim(); const c = o.querySelector('#pin-conf').value.trim();
+    const err = o.querySelector('.erro-pin');
+    if (!/^\d{4,6}$/.test(a)) { err.textContent = 'Use de 4 a 6 números.'; err.hidden = false; return; }
+    if (a !== c) { err.textContent = 'Os dois PINs não estão iguais.'; err.hidden = false; return; }
+    const sal = [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    p.pin = { sal, hash: await hashPin(sal, a) }; p.editado = new Date().toISOString();
+    o.remove(); salvar(); toast('PIN dos pais salvo'); render();
+  });
+}
+function escolherMeus() {
+  const o = overlay(`<div class="confirma"><p><b>Viajantes deste celular</b></p>
+    <p class="dica">Marque quem usa este celular. Os outros continuam aparecendo na casa, no mapa e no ranking.</p>
+    <div class="lista-meus">${perfis().map((x) => `<label class="check"><input type="checkbox" value="${x.id}" ${ehMeu(x.id) ? 'checked' : ''}><span>${esc(nomePublico(x))}</span></label>`).join('')}</div>
+    <button class="btn grande" data-meus-ok>Salvar</button><button class="btn" data-fechar>Cancelar</button></div>`);
+  o.querySelector('[data-meus-ok]').addEventListener('click', () => {
+    const sel = [...o.querySelectorAll('.lista-meus input:checked')].map((i) => i.value);
+    if (!sel.length) { toast('Marque pelo menos um viajante'); return; }
+    RAIZ.meus = sel; garantirMeus(); o.remove(); salvar(); toast('Viajantes deste celular salvos'); render();
+  });
+}
+function telaQuemUsa() {
+  return `<div class="boas">
+    <h1>Quem usa este celular?</h1>
+    <p class="lead">Escolha o seu viajante. ${temPin() ? 'Os pais liberam com o PIN.' : ''}</p>
+    <div class="familia">${perfis().map((o) => `<button class="membro" data-acao="trocar" data-p="${o.id}">${avatarHTML(o.avatar, J.itensAte(J.nivel(o.xp).n), 46)}<b>${esc(nomePublico(o))}</b><small>Nível ${J.nivel(o.xp).n}</small></button>`).join('')}</div>
+    <a class="btn sec" href="#/novo-perfil">Criar um viajante novo</a>
+  </div>`;
+}
+let NOVO_LIBERADO = false; // "Adicionar viajante" passou pelos pais
+
 // Canal de teste: a cada carta nova com imagem, o perfil ativo avança até ela (ver avancarTeste em jogo.js).
 if (CANAL_TESTE && P() && J.avancarTeste(P(), COM_IMAGEM)) store.salvar(RAIZ);
-const perfis = () => Object.values(RAIZ.perfis);
 const $app = document.getElementById('app');
 
 const COR_ERA = {
@@ -52,7 +139,7 @@ async function sincronizar() {
   if (!N.ligada() || !RAIZ.nuvem || SYNC.status === 'sincronizando') return;
   SYNC = { status: 'sincronizando', erro: null };
   try {
-    RAIZ = await N.sincronizar(RAIZ, resumo);
+    RAIZ = await N.sincronizar(RAIZ, resumo); garantirMeus();
     if (RAIZ.nuvemApagada) {
       delete RAIZ.nuvemApagada; store.salvar(RAIZ); AMIGOS = []; FAMILIAS = []; GERAL = {}; RESP = null;
       SYNC = { status: 'pronto', erro: null }; toast('A casa foi apagada da nuvem. O progresso continua neste celular.'); render(); return;
@@ -550,7 +637,7 @@ function telaDSessao(arg, passo = 0) {
     <label class="check"><input type="checkbox" id="li" ${r.li ? 'checked' : ''}><span>Li ${x.trechos.length > 1 ? 'todos os trechos' : 'o texto'}</span></label>
     <button class="btn grande" data-acao="passo" data-passo="1" id="btn-li" ${r.li ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
   } else {
-    const outros = perfis().filter((o) => o.id !== p.id && !o.desafios?.[d.id]?.[i]);
+    const outros = perfis().filter((o) => o.id !== p.id && ehMeu(o.id) && !o.desafios?.[d.id]?.[i]);
     corpo = `<section class="bloco">
       <label class="rot" for="entendi">${crianca ? 'O que eu aprendi' : 'O que eu entendi'}</label>
       <textarea id="entendi" rows="3" placeholder="Uma frase já basta.">${esc(r.entendi || '')}</textarea>
@@ -650,7 +737,7 @@ function telaSessao(id, passo = 0) {
     <button class="btn grande" data-acao="passo" data-passo="3" id="btn-entendi" ${r.entendi?.trim() ? '' : 'disabled'}>Continuar ${ico('chevron-right')}</button>`;
   } else {
     // Criança na trilha infantil entra junto quando tem a parada desta sessão liberada (conclui a parada dela).
-    const outros = perfis().filter((x) => x.id !== p.id && (!J.ehInfantil(x) || (J.paradaDaSessao(s.id) && J.liberada(x, J.paradaDaSessao(s.id)) && !J.concluida(x, J.paradaDaSessao(s.id).id))));
+    const outros = perfis().filter((x) => x.id !== p.id && ehMeu(x.id) && (!J.ehInfantil(x) || (J.paradaDaSessao(s.id) && J.liberada(x, J.paradaDaSessao(s.id)) && !J.concluida(x, J.paradaDaSessao(s.id).id))));
     const xpA = J.concluida(p, s.id) ? J.XP.aplicacao : J.xpRitmo(J.XP.aplicacao, J.fatorProxima(p));
     corpo = novo ? `
     <section class="bloco">
@@ -720,7 +807,7 @@ function telaParada(s, passo = 0) {
   } else {
     const feita = J.concluida(p, s.id);
     const xpA = feita ? J.XP.aplicacao : J.xpRitmo(J.XP.aplicacao, J.fatorProxima(p));
-    const outros = feita ? [] : perfis().filter((o) => o.id !== p.id && J.ehInfantil(o) && J.liberada(o, s) && !J.concluida(o, s.id));
+    const outros = feita ? [] : perfis().filter((o) => o.id !== p.id && ehMeu(o.id) && J.ehInfantil(o) && J.liberada(o, s) && !J.concluida(o, s.id));
     corpo = `<section class="bloco">
       <div class="rot">${ico('messages-square')} Para conversar</div><p class="pergunta">${esc(s.conversa)}</p>
       <label class="rot" for="conversa">Minha resposta <em>opcional</em></label>
@@ -1346,8 +1433,13 @@ function telaPerfil() {
     <div><b>${p.log.filter((l) => l.tipo === 'acerto').length}</b><small>acertos</small></div>
   </div>
   <section class="bloco"><div class="bloco-tit"><span>Casa</span></div>
-    <div class="familia">${perfis().map((o) => `<button class="membro ${o.id === p.id ? 'on' : ''}" data-acao="trocar" data-p="${o.id}">${avatarHTML(o.avatar, J.itensAte(J.nivel(o.xp).n), 46)}<b>${esc(nomePublico(o))}</b><small>Nível ${J.nivel(o.xp).n}</small></button>`).join('')}
-      <a class="membro novo" href="#/novo-perfil">${ico('plus')}<b>Adicionar</b><small>viajante</small></a></div></section>
+    <div class="familia">${perfis().map((o) => `<button class="membro ${o.id === p.id ? 'on' : ''} ${ehMeu(o.id) ? '' : 'outro-cel'}" data-acao="trocar" data-p="${o.id}">${avatarHTML(o.avatar, J.itensAte(J.nivel(o.xp).n), 46)}<b>${esc(nomePublico(o))}</b><small>${ehMeu(o.id) ? '' : ico('lock')}Nível ${J.nivel(o.xp).n}</small></button>`).join('')}
+      <a class="membro novo" href="#/novo-perfil" data-acao="add-viajante">${ico('plus')}<b>Adicionar</b><small>viajante</small></a></div>
+    ${perfis().length > 1 ? `<p class="dica">Este celular usa ${meus().map((id) => `<b>${esc(nomePublico(RAIZ.perfis[id]))}</b>`).join(', ')}. Os viajantes com cadeado usam outro celular: aparecem aqui e no ranking, e só os pais liberam usá-los aqui.</p>
+    <button class="btn sec" data-acao="celular-viajantes">${ico('lock')} Viajantes deste celular</button>` : ''}</section>
+  ${p.tipo === 'adulto' ? `<section class="bloco"><div class="bloco-tit"><span>PIN dos pais</span></div>
+    <p class="dica">${p.pin ? 'Seu PIN está criado e vale em todos os celulares da casa.' : temPin() ? 'Outro adulto da casa já criou um PIN. Você pode criar o seu também.' : 'Crie um PIN para trocar o viajante de um celular e adicionar ou remover viajantes. Enquanto não houver PIN, só um celular de adulto faz isso.'}</p>
+    <button class="btn sec" data-acao="criar-pin">${ico('lock-keyhole')} ${p.pin ? 'Trocar o PIN' : 'Criar o PIN'}</button></section>` : ''}
   ${blocoConquistas(p)}
   ${cartaoInstalar(false)}
   <section class="bloco"><div class="bloco-tit"><span>Backup</span></div>
@@ -1380,10 +1472,10 @@ function render() {
   }
   if (perfis().map((o) => J.migrarCartas(o)).some(Boolean)) salvar(); // cartas antigas: quem já tinha, fica com elas
   let html;
-  if (!P() && rota !== 'novo-perfil') html = telaBoasVindas();
+  if (!P() && rota !== 'novo-perfil') html = perfis().length ? telaQuemUsa() : telaBoasVindas();
   else switch (rota) {
-    case 'novo-perfil': html = telaPerfilForm(null); break;
-    case 'editar': html = telaPerfilForm(arg); break;
+    case 'novo-perfil': html = !P() || NOVO_LIBERADO ? telaPerfilForm(null) : telaPerfil(); break;
+    case 'editar': html = ehMeu(arg) ? telaPerfilForm(arg) : telaPerfil(); break;
     case 'sessao': html = telaSessao(arg, passoAtual[arg] || 0); break;
     case 'desafio': html = telaDesafio(arg); break;
     case 'dsessao': html = telaDSessao(arg, passoAtual[arg] || 0); break;
@@ -1431,7 +1523,7 @@ async function carregarLeitor(el) {
 
 window.addEventListener('hashchange', () => {
   if (!location.hash.startsWith('#/sessao') && !location.hash.startsWith('#/dsessao')) { passoAtual = {}; Object.keys(EDITANDO).forEach((k) => delete EDITANDO[k]); }
-  if (!location.hash.startsWith('#/novo-perfil') && !location.hash.startsWith('#/editar')) FORM = null;
+  if (!location.hash.startsWith('#/novo-perfil') && !location.hash.startsWith('#/editar')) { FORM = null; NOVO_LIBERADO = false; }
   render();
 });
 
@@ -1449,7 +1541,9 @@ $app.addEventListener('change', async (ev) => {
     try {
       const nova = store.importar(await ev.target.files[0].text());
       if (!confirm('Substituir os dados deste aparelho pelo backup?')) return;
-      RAIZ = nova; salvar(); toast('Backup restaurado'); render();
+      const antes = meus(); RAIZ = nova;
+      const m = antes.filter((x) => RAIZ.perfis[x]); if (m.length) RAIZ.meus = m; // senão: os do celular que exportou
+      garantirMeus(); salvar(); toast('Backup restaurado'); render();
     } catch (e) { toast(esc(e.message)); }
   }
 });
@@ -1468,10 +1562,15 @@ document.body.addEventListener('click', (ev) => {
   if (acao === 'f-salvar') {
     const apelido = (document.getElementById('apelido')?.value || '').trim().slice(0, 20);
     if (!apelido) { toast('Dê um apelido ao viajante'); return; }
-    const editado = new Date().toISOString();
-    if (b.dataset.id) { Object.assign(RAIZ.perfis[b.dataset.id], { apelido, tipo: FORM.tipo, trilha: FORM.trilha, avatar: FORM.avatar, editado }); delete RAIZ.perfis[b.dataset.id].revisarApelido; }
-    else { const np = { ...store.novoPerfil(apelido, FORM.tipo, FORM.avatar), trilha: FORM.trilha, editado }; RAIZ.perfis[np.id] = np; RAIZ.ativo = np.id; }
-    salvar(); FORM = null; ir(b.dataset.id ? '#/perfil' : (convitePendente() ? '#/entrar' : '#/hoje'));
+    const antes = b.dataset.id ? RAIZ.perfis[b.dataset.id] : null;
+    const gravar = () => {
+      const editado = new Date().toISOString();
+      if (antes) { Object.assign(antes, { apelido, tipo: FORM.tipo, trilha: FORM.trilha, avatar: FORM.avatar, editado }); delete antes.revisarApelido; }
+      else { const np = { ...store.novoPerfil(apelido, FORM.tipo, FORM.avatar), trilha: FORM.trilha, editado }; RAIZ.perfis[np.id] = np; RAIZ.ativo = np.id; RAIZ.meus = [...meus(), np.id]; }
+      salvar(); FORM = null; NOVO_LIBERADO = false; ir(antes ? '#/perfil' : (convitePendente() ? '#/entrar' : '#/hoje'));
+    };
+    if (antes && antes.tipo !== 'adulto' && FORM.tipo === 'adulto') comPais('Para mudar este viajante para adulto.', gravar);
+    else gravar();
   }
   if (acao === 'apagar-nuvem') {
     const casa = b.dataset.modo === 'casa';
@@ -1486,11 +1585,11 @@ document.body.addEventListener('click', (ev) => {
   }
   if (acao === 'f-remover') {
     const alvo = RAIZ.perfis[b.dataset.id];
-    confirmar(`Remover <b>${esc(nomePublico(alvo))}</b> e todo o progresso dele${RAIZ.nuvem ? ' em todos os celulares da família' : ''}? Não dá para desfazer.`, 'Remover', () => {
+    comPais('Para remover um viajante.', () => confirmar(`Remover <b>${esc(nomePublico(alvo))}</b> e todo o progresso dele${RAIZ.nuvem ? ' em todos os celulares da família' : ''}? Não dá para desfazer.`, 'Remover', () => {
       delete RAIZ.perfis[alvo.id]; RAIZ.removidos = [...(RAIZ.removidos || []), alvo.id];
-      if (RAIZ.ativo === alvo.id) RAIZ.ativo = Object.keys(RAIZ.perfis)[0];
+      garantirMeus();
       salvar(); FORM = null; ir('#/perfil');
-    });
+    }));
   }
   if (acao === 'instalar') instalar();
   if (acao === 'fechar-instalar') { sessionStorage.setItem('ajornada-instalar-fechado', '1'); render(); }
@@ -1536,7 +1635,15 @@ Se o link não abrir no app, abra A Jornada, vá em Grupos e cole este convite e
   }
   if (acao === 'aceitar-convite') aceitarConvite(b);
   if (acao === 'recusar-convite') { guardarConvite(null); ir('#/hoje'); }
-  if (acao === 'trocar') { RAIZ.ativo = b.dataset.p; salvar(); toast(`Agora: ${esc(nomePublico(P()))}`); ir('#/hoje'); render(); }
+  if (acao === 'trocar') {
+    const alvo = RAIZ.perfis[b.dataset.p]; if (!alvo) return;
+    const usar = () => { if (!ehMeu(alvo.id)) RAIZ.meus = [...meus(), alvo.id]; RAIZ.ativo = alvo.id; salvar(); toast(`Agora: ${esc(nomePublico(P()))}`); ir('#/hoje'); render(); };
+    if (ehMeu(alvo.id) || (!meus().length && !temPin())) usar();
+    else comPais(`Para usar <b>${esc(nomePublico(alvo))}</b> neste celular. Ele passa a ser um dos viajantes daqui.`, usar);
+  }
+  if (acao === 'add-viajante') { ev.preventDefault(); comPais('Para adicionar um viajante neste celular.', () => { NOVO_LIBERADO = true; ir('#/novo-perfil'); render(); }); }
+  if (acao === 'celular-viajantes') comPais('Para escolher quem usa este celular.', escolherMeus);
+  if (acao === 'criar-pin') { if (P()?.pin || temPin()) comPais('Digite um PIN dos pais que já existe.', criarPin); else criarPin(); }
 
   if (acao === 'passo') { capturar(id); passoAtual[id] = Number(b.dataset.passo); render(); }
   if (acao === 'junto') { const r = rascunho(id); const pid = b.dataset.p; r.juntos = r.juntos.includes(pid) ? r.juntos.filter((x) => x !== pid) : [...r.juntos, pid]; b.classList.toggle('on'); }

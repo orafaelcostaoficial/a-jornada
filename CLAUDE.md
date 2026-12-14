@@ -60,7 +60,12 @@ Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, m
 `plano.js`, conferir e preencher os `slug` dos livros, adicionar cenas em `js/cenario.js` e incluir no `sw.js`.
 
 ## Jogo
-- Perfis da família (adulto/criança) no aparelho; "Estudaram junto" conclui a sessão para vários.
+- Perfis da família (adulto/criança) no aparelho; "Estudaram junto" conclui a sessão para vários (só viajantes deste celular).
+- **Viajantes deste celular** (v70): cada celular vê a casa inteira (Perfil → Casa, mapa, ranking), mas só usa os viajantes de
+  `RAIZ.meus` (só no aparelho, não vai à nuvem; `garantirMeus` em app.js; na atualização fica o viajante que estava ativo).
+  Usar outro viajante, "Adicionar", remover, mudar criança para adulto e "Viajantes deste celular" passam por `comPais`:
+  PIN dos pais (perfil adulto com `pin: {sal, hash}` SHA-256, sincronizado, criado em Perfil → PIN dos pais).
+  Sem PIN na casa, só um celular que usa um viajante adulto libera. Perfil do celular sumiu → tela "Quem usa este celular?".
 - Viajante: escolhe 1 de 10 personagens bíblicos (`data/avatares.js`, imagens em `img/avatares/<id>.webp` geradas de
   `PROMPTS-AVATARES.md`, listadas em `AVATARES_COM_IMAGEM`) Sempre renderizar com `avatarHTML` (`js/avatar.js`). Todo viajante começa como
   pó da terra (Gn 2:7, `poHTML`) e escolhe o personagem no "fôlego de vida", ao concluir a 1ª sessão. Três imagens por

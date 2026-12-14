@@ -899,3 +899,11 @@ body.tema-natal { background: linear-gradient(#f6ece6, #f3efe6 420px); }
 .versiculo small { color: var(--tx-2); font-size: .78rem; }
 .folha.historia p { font-size: 1.08rem; line-height: 1.6; }
 .kids b em { font-style: normal; font-weight: 600; font-size: .74rem; color: var(--tx-2); margin-left: 4px; }
+
+/* v70: viajantes deste celular e PIN dos pais */
+.membro.outro-cel { opacity: .78; }
+.membro small .ico { width: 11px; height: 11px; vertical-align: -1px; margin-right: 3px; }
+.campo.pin { text-align: center; letter-spacing: .35em; font-size: 1.3rem; margin: 6px 0; }
+.lista-meus { display: grid; gap: 8px; margin: 12px 0; text-align: left; }
+.lista-meus .check { margin-bottom: 0; }
+.erro-pin { color: var(--erro); font-weight: 700; }

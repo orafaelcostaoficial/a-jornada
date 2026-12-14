@@ -57,6 +57,10 @@ As decisões de produto e o desenho das funções ficam no `PLANO.md`. As regras
 
 ---
 
+### Viajantes deste celular (v70, 14/12/2026)
+- Cada celular usa só os próprios viajantes; os outros da casa aparecem com cadeado. Os pais liberam com o PIN dos pais
+  (Perfil → PIN dos pais, no celular de um adulto). "Estudaram junto" mostra só os viajantes do mesmo celular.
+
 ## 2. Pendente agora (pequeno)
 
 0. **Trilha infantil (v66 no teste em 13/12/2026; no oficial na v68, 14/12/2026).** O Rafael achou o texto original pesado para as crianças e pediu uma versão realmente infantil, com plano de um ano. Proposta aprovada (Claude Doc "Proposta da trilha infantil"): trilha para 8 a 13 anos que acompanha a adulta com conteúdo próprio; a adulta fica para 14+ e pode ter conteúdo para crianças uma ou duas vezes na semana. Ele disse "Pode começar" para as 15 paradas da era 1, só no app de teste, para o Matheus usar primeiro.
