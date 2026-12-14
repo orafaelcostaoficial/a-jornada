@@ -11,7 +11,7 @@ const ARQUIVOS = [
   './data/biblia/onbv/1.json', './data/biblia/onbv/18.json', './data/biblia/onbv/2.json', './data/biblia/onbv/3.json', './data/biblia/onbv/4.json', './data/biblia/onbv/5.json',
   './fonts/fraunces-latin-500-normal.woff2', './fonts/fraunces-latin-600-normal.woff2', './fonts/fraunces-latin-700-normal.woff2',
   './fonts/nunito-latin-400-normal.woff2', './fonts/nunito-latin-600-normal.woff2', './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2',
-  './data/plano.js', './data/era-principio.js', './data/era-moises.js', './data/era-juizes.js', './data/era-reino-unido.js', './data/quiz-cartas-principio.js', './data/quiz-cartas-moises.js', './data/quiz-cartas-juizes.js', './data/quiz-cartas-reino-unido.js', './data/desafios.js', './data/infantil-principio.js', './data/imagens.js', './data/avatares.js',
+  './data/plano.js', './data/era-principio.js', './data/era-moises.js', './data/era-juizes.js', './data/era-reino-unido.js', './data/quiz-cartas-principio.js', './data/quiz-cartas-moises.js', './data/quiz-cartas-juizes.js', './data/quiz-cartas-reino-unido.js', './data/desafios.js', './data/infantil-principio.js', './data/infantil-moises.js', './data/imagens.js', './data/avatares.js',
   './icons/icon-192.png', './icons/icon-512.png',
 ];
 
