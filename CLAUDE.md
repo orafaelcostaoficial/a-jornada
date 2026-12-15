@@ -85,7 +85,7 @@ Nova era: criar `data/era-<id>.js` no mesmo formato, importar em `js/jogo.js`, m
   + 1 da fila (o mais antigo); os outros novos vão para a fila; sessão sem personagem novo solta 1 da fila; a fila não aparece para o usuário (`fila()` em `jogo.js`, calculado das sessões concluídas).
   No questionário, "Abrir a Bíblia para pesquisar" abre o texto da sessão por cima (`abrirBiblia`). A sincronização não
   redesenha telas de quiz (`sessao`, `conquistar`, `revisao`, `dsessao`) nem com janela aberta: era o que fazia a tela piscar.
-- **Trilha infantil (v66 no teste, no oficial desde a v68 em 14/12/2026; era 2 na v69):** `data/infantil-principio.js` e `data/infantil-moises.js`
+- **Trilha infantil (v66 no teste, no oficial desde a v68 em 14/12/2026; era 2 na v69; eras 3 e 4 na v71):** `data/infantil-principio.js`, `infantil-moises.js`, `infantil-juizes.js` e `infantil-reino-unido.js`
   (`PARADAS`, ids `k-<livro>-<n>`, juntadas em `js/jogo.js`; arquivo novo por era, também no `sw.js`), uma parada por
   sessão adulta escolhida (`sessao`), com `trechos` da NBV ([livro, cap, v1, v2]) em vez do capítulo inteiro. Perfil com `trilha: 'infantil'`
   usa `J.trilha(e)` (PARADAS) em proxima/concluidas/progresso; meta da semana 2 dias. Escrever novas paradas com a skill

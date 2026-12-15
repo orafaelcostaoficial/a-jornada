@@ -7,6 +7,8 @@ import * as E4 from '../data/era-reino-unido.js';
 import { DESAFIOS } from '../data/desafios.js';
 import { PARADAS as K1 } from '../data/infantil-principio.js';
 import { PARADAS as K2 } from '../data/infantil-moises.js';
+import { PARADAS as K3 } from '../data/infantil-juizes.js';
+import { PARADAS as K4 } from '../data/infantil-reino-unido.js';
 import { QUIZ_CARTAS as QC1 } from '../data/quiz-cartas-principio.js';
 import { QUIZ_CARTAS as QC2 } from '../data/quiz-cartas-moises.js';
 import { QUIZ_CARTAS as QC3 } from '../data/quiz-cartas-juizes.js';
@@ -31,7 +33,7 @@ export const selosDaSessao = (id) => { const s = sessaoPorId(id); const sid = s?
 // Paradas próprias para crianças de 8 a 13 anos, ligadas a uma sessão adulta (campo `sessao`), de onde vêm o
 // cenário, o marco, os selos e o lugar no mapa. O perfil escolhe a trilha (perfil.trilha = 'infantil').
 // O progresso fica no mesmo e.sessoes, com ids 'k-…', então trocar de trilha não apaga nada.
-export const PARADAS = [...K1, ...K2].map((k) => {
+export const PARADAS = [...K1, ...K2, ...K3, ...K4].map((k) => {
   const s = SESSOES.find((x) => x.id === k.sessao);
   const caps = k.trechos.map((t) => t[1]);
   return { ...k, infantil: true, caps: [Math.min(...caps), Math.max(...caps)], marco: s?.marco, cenario: s?.cenario, quiz: [] };
